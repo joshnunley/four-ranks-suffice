@@ -280,3 +280,834 @@ def FourRanks.Cells.verify : {a m n : ℕ} →
 fun {a m n} E r rank jmap =>
   FourRanks.validTest rank && decide (∀ (i : Fin m) (j : Fin n), E.price i j = FourRanks.twelfths rank i (jmap j)) &&
     E.check r
+FourRanks.Paper.thm_sharp :
+  (0 < FourRanks.Paper.γ ∧
+      5 * FourRanks.Paper.γ ^ 5 + 42 * FourRanks.Paper.γ ^ 4 + 5348 * FourRanks.Paper.γ ^ 3 +
+                93960 * FourRanks.Paper.γ ^ 2 -
+              1728 * FourRanks.Paper.γ -
+            6912 =
+          0 ∧
+        (∀ (y : ℝ),
+            0 < y →
+              5 * y ^ 5 + 42 * y ^ 4 + 5348 * y ^ 3 + 93960 * y ^ 2 - 1728 * y - 6912 = 0 → y = FourRanks.Paper.γ) ∧
+          0.27830159364469009 ≤ FourRanks.Paper.γ ∧ FourRanks.Paper.γ ≤ 0.27830159364469010) ∧
+    (sSup {x | ∃ n m, 0 < n ∧ 2 ≤ m ∧ FourRanks.Paper.R n m = x} = FourRanks.Paper.γ ∧
+        FourRanks.Paper.C 4 = FourRanks.Paper.γ ∧ FourRanks.Paper.C 3 = 2 / 7 ∧ FourRanks.Paper.γ < 2 / 7) ∧
+      (∀ (n m : ℕ),
+          0 < n →
+            3 ≤ m →
+              FourRanks.Paper.R n m = FourRanks.Paper.R n 3 ∧
+                0 ≤ FourRanks.Paper.γ - FourRanks.Paper.R n 3 ∧
+                  FourRanks.Paper.γ - FourRanks.Paper.R n 3 ≤ 1 / ↑n ^ 2) ∧
+        ∀ (n m : ℕ),
+          35 ≤ n →
+            3 ≤ m → FourRanks.Paper.Rs 4 n m = FourRanks.Paper.R n m ∧ FourRanks.Paper.R n m = FourRanks.Paper.R n 3
+FourRanks.Paper.thm_sharp_unit {A V : Type} [Fintype A] [DecidableEq A] [Fintype V] {rank : V → A → ℕ} {v : V → ℝ}
+  (hv : FourRanks.lottery v) : FourRanks.exactLoss rank v = FourRanks.loss rank v
+FourRanks.Paper.strict_gaps {A V : Type} [Fintype A] [Fintype V] {rank : V → A → ℕ} {v : V → ℝ} {p : A → ℝ} {b : ℝ}
+  (exactSum : Bool) :
+  (∀ (a : A) (u : V → A → ℝ),
+      (∀ (i : V), FourRanks.admissible (rank i) (u i) ∧ Function.Injective (u i)) →
+        (exactSum = true → ∀ (i : V), ∑ x, u i x = 1) → FourRanks.regret v p u a ≤ b) ↔
+    FourRanks.Core.Insert.Bounds rank v p b exactSum
+FourRanks.Paper.eq_regret {A : Type} [Fintype A] [DecidableEq A] {r : A → ℕ} (h : Function.Injective r) (a b : A) :
+  FourRanks.entry r a b =
+    if FourRanks.Core.Insert.pos r a < FourRanks.Core.Insert.pos r b then 1 / ↑(FourRanks.Core.Insert.pos r a) else 0
+FourRanks.Paper.eq_regret_prefix {A : Type} [Fintype A] [DecidableEq A] {s : ℕ} {r : A → ℕ} {e : Fin s → A}
+  (h : FourRanks.Reports r e) :
+  (∀ (i : Fin s) (b : A), FourRanks.entry r (e i) b = if ∃ j ≤ i, e j = b then 0 else 1 / (↑↑i + 1)) ∧
+    ∀ a ∉ Set.range e, ∀ (b : A), FourRanks.entry r a b = if b = a ∨ b ∈ Set.range e then 0 else 1 / (↑s + 1)
+FourRanks.Paper.prop_game {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v) :
+  IsLeast
+      {t |
+        ∃ p,
+          FourRanks.lottery p ∧ ∀ (q : A → ℝ), FourRanks.lottery q → FourRanks.form (FourRanks.matrix rank v) q p ≤ t}
+      (FourRanks.loss rank v) ∧
+    IsGreatest
+        {t |
+          ∃ q,
+            FourRanks.lottery q ∧ ∀ (p : A → ℝ), FourRanks.lottery p → t ≤ FourRanks.form (FourRanks.matrix rank v) q p}
+        (FourRanks.loss rank v) ∧
+      IsLeast {t | ∃ p, FourRanks.lottery p ∧ ∀ (a : A), FourRanks.row (FourRanks.matrix rank v) a p ≤ t}
+        (FourRanks.loss rank v)
+FourRanks.Paper.algorithm_one {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v) {T : V → Finset A}
+  (listed : ∀ (i : V), FourRanks.Core.Insert.Program.Listed (rank i) (T i)) :
+  (∃ p z, FourRanks.Core.Insert.Program.Optimal rank T v p z) ∧
+    ∀ (p : A → ℝ) (z : ℝ),
+      FourRanks.Core.Insert.Program.Optimal rank T v p z →
+        FourRanks.lottery p ∧
+          FourRanks.Core.Insert.Program.objective T v p z = FourRanks.loss rank v ∧
+            FourRanks.loss rank v ≤ FourRanks.Paper.γ ∧
+              ∀ (exactSum : Bool), FourRanks.Core.Insert.Bounds rank v p (FourRanks.loss rank v) exactSum
+FourRanks.Paper.more_places {n m : ℕ} (hn : 0 < n) (hm : 0 < m) :
+  (∀ (s t : ℕ), s ≤ t → FourRanks.Paper.Rs t n m ≤ FourRanks.Paper.Rs s n m) ∧
+    ∀ (s : ℕ), FourRanks.Paper.R n m ≤ FourRanks.Paper.Rs s n m
+FourRanks.Paper.hundred :
+  FourRanks.loss FourRanks.Core.orders (FourRanks.shares (FourRanks.Core.vec6 43 37 20 0 0 0)) = 1161 / 4172
+FourRanks.Paper.ten :
+  FourRanks.loss FourRanks.Core.orders (FourRanks.shares (FourRanks.Core.vec6 4 4 1 0 0 1)) = 32 / 115
+FourRanks.Paper.three_can_cost_more : FourRanks.loss FourRanks.Core.Insert.Gap.ballot (FourRanks.equal 3) = 2 / 7
+FourRanks.Paper.lem_single {m : ℕ} (hm : 0 < m) {kind : (Fin m → ℕ) → Prop} (hk : ∃ r, kind r) {b : ℝ} (hb : 0 ≤ b) :
+  (∀ (n : ℕ), 0 < n → FourRanks.worst kind n ≤ b) ↔
+    ∀ (q : Fin m → ℝ),
+      FourRanks.lottery q →
+        ∃ p, FourRanks.lottery p ∧ ∀ (r : Fin m → ℕ), kind r → FourRanks.form (FourRanks.entry r) q p ≤ b
+FourRanks.Paper.lem_core {a b c : ℝ} (t : FourRanks.Core.Triangle a b c) :
+  FourRanks.lottery (FourRanks.Core.win a b c) ∧
+    FourRanks.lottery (FourRanks.Core.freq a b c) ∧
+      (∀ (i : Fin 6),
+          FourRanks.form (FourRanks.entry (FourRanks.Core.orders i)) (FourRanks.Core.vec a b c)
+              (FourRanks.Core.win a b c) ≤
+            FourRanks.Core.D a b c / FourRanks.Core.Z a b) ∧
+        ∀ (p : Fin 3 → ℝ),
+          FourRanks.lottery p →
+            FourRanks.form (FourRanks.matrix FourRanks.Core.orders (FourRanks.Core.freq a b c))
+                (FourRanks.Core.vec a b c) p =
+              FourRanks.Core.D a b c / FourRanks.Core.Z a b
+FourRanks.Paper.lem_root :
+  ∃ a b c,
+    FourRanks.Core.Triangle a b c ∧
+      FourRanks.Core.D a b c / FourRanks.Core.Z a b = FourRanks.Paper.γ ∧
+        ∀ (x y z : ℝ),
+          FourRanks.Core.Triangle x y z →
+            FourRanks.Core.D x y z / FourRanks.Core.Z x y ≤ FourRanks.Paper.γ ∧
+              (FourRanks.Core.D x y z / FourRanks.Core.Z x y = FourRanks.Paper.γ → x = a ∧ y = b ∧ z = c)
+FourRanks.Paper.displayed_decimals :
+  (FourRanks.Shows (FourRanks.topA FourRanks.Paper.γ) 0.34936 ∧
+      FourRanks.Shows (FourRanks.topB FourRanks.Paper.γ) 0.34133 ∧
+        FourRanks.Shows (FourRanks.topC FourRanks.Paper.γ) 0.30931) ∧
+    (FourRanks.Shows (FourRanks.limitShare FourRanks.Paper.γ 0) 0.43260 ∧
+        FourRanks.Shows (FourRanks.limitShare FourRanks.Paper.γ 1) 0.37256 ∧
+          FourRanks.Shows (FourRanks.limitShare FourRanks.Paper.γ 2) 0.19484) ∧
+      FourRanks.Shows
+          (FourRanks.Core.win (FourRanks.topA FourRanks.Paper.γ) (FourRanks.topB FourRanks.Paper.γ)
+            (FourRanks.topC FourRanks.Paper.γ) 0)
+          0.35668 ∧
+        FourRanks.Shows
+            (FourRanks.Core.win (FourRanks.topA FourRanks.Paper.γ) (FourRanks.topB FourRanks.Paper.γ)
+              (FourRanks.topC FourRanks.Paper.γ) 1)
+            0.34627 ∧
+          FourRanks.Shows
+            (FourRanks.Core.win (FourRanks.topA FourRanks.Paper.γ) (FourRanks.topB FourRanks.Paper.γ)
+              (FourRanks.topC FourRanks.Paper.γ) 2)
+            0.29705
+FourRanks.Paper.not_attained :
+  Irrational FourRanks.Paper.γ ∧ ∀ (n m : ℕ), 0 < n → 0 < m → FourRanks.Paper.R n m < FourRanks.Paper.γ
+FourRanks.Paper.prop_round {n : ℕ} (hn : 0 < n) :
+  ∃ c,
+    FourRanks.voters3 c = n ∧ FourRanks.Paper.γ - 1 / ↑n ^ 2 ≤ FourRanks.loss FourRanks.Core.orders (FourRanks.shares c)
+FourRanks.Paper.eq_first {A : Type} [Fintype A] {q : A → ℝ} (hq : FourRanks.lottery q) :
+  ∃! t, 0 < t ∧ FourRanks.lottery (FourRanks.cut q t)
+FourRanks.Paper.lem_loc {A : Type} [Fintype A] [DecidableEq A] {q : A → ℝ} {t : ℝ} {r : A → ℕ}
+  (hq : FourRanks.lottery q) (ht : 0 < t) (hp : FourRanks.lottery (FourRanks.cut q t))
+  (h :
+    Function.Injective r ∧ 18 / 65 ≤ FourRanks.form (FourRanks.entry r) q (FourRanks.cut q t) ∨
+      FourRanks.Core.Insert.Prefix 4 r ∧ 0.27821 ≤ FourRanks.form (FourRanks.entry r) q (FourRanks.cut q t)) :
+  (FourRanks.active q t).card = 3 ∧
+    ∀ (i : A),
+      (i ∈ FourRanks.active q t →
+          0.22 < q i / ∑ j ∈ FourRanks.active q t, q j ∧ q i / ∑ j ∈ FourRanks.active q t, q j < 0.44) ∧
+        (i ∉ FourRanks.active q t → q i / ∑ j ∈ FourRanks.active q t, q j ≤ 3 / 34)
+FourRanks.Paper.lem_outside {A : Type} [Fintype A] [DecidableEq A] {q : A → ℝ} {t : ℝ} (hq : FourRanks.lottery q)
+  (ht : 0 < t) (hp : FourRanks.lottery (FourRanks.cut q t)) (loc : FourRanks.Core.Insert.Localized q t) :
+  ∃ p,
+    FourRanks.lottery p ∧
+      (∀ x ∉ FourRanks.active q t, p x = 0) ∧
+        (∀ (r : A → ℕ),
+            Function.Injective r ∨ FourRanks.Core.Insert.Prefix 4 r →
+              FourRanks.form (FourRanks.entry r) q p ≤ FourRanks.Paper.γ) ∧
+          (∀ (r : A → ℕ),
+              Function.Injective r →
+                ∀ x ∉ FourRanks.active q t,
+                  (FourRanks.Core.Insert.pos r x = 1 → FourRanks.form (FourRanks.entry r) q p ≤ 0.244) ∧
+                    (FourRanks.Core.Insert.pos r x = 2 → FourRanks.form (FourRanks.entry r) q p ≤ 0.267)) ∧
+            ∀ (r : A → ℕ),
+              FourRanks.Core.Insert.Prefix 4 r →
+                ∀ x ∉ FourRanks.active q t,
+                  FourRanks.Core.Insert.pos r x ≤ 2 → FourRanks.form (FourRanks.entry r) q p ≤ 0.274
+FourRanks.Paper.thm_structure {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v) (close : FourRanks.Paper.Close rank v) :
+  ∃ e,
+    (∀ (a : A), a ∈ Finset.map e Finset.univ ↔ 1 / 8 < FourRanks.Solve.topTwo rank v a) ∧
+      have B := Matrix.of fun a b => FourRanks.matrix rank v (e a) (e b);
+      have x := B.adjugate.mulVec 1;
+      ∑ a, x a ≠ 0 ∧
+        FourRanks.loss rank v = B.det / ∑ a, x a ∧
+          (∀ (a : Fin 3), 0 < x a / ∑ b, x b) ∧
+            ∀ (p : A → ℝ),
+              (FourRanks.lottery p ∧ ∀ (a : A), FourRanks.row (FourRanks.matrix rank v) a p ≤ FourRanks.loss rank v) ↔
+                (∀ (a : Fin 3), p (e a) = x a / ∑ b, x b) ∧ ∀ y ∉ Finset.map e Finset.univ, p y = 0
+FourRanks.Paper.eq_freq {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ} {v : V → ℝ}
+  (hv : FourRanks.lottery v) (close : FourRanks.Paper.Close rank v) {S : Finset A}
+  (hS : ∀ (a : A), a ∈ S ↔ 1 / 8 < FourRanks.Solve.topTwo rank v a) :
+  have f₁ := FourRanks.Solve.outerShare rank v S;
+  have f₂ := FourRanks.Solve.earlyShare rank v S - FourRanks.Solve.outerShare rank v S;
+  ((∀ (i : V), Function.Injective (rank i)) →
+      (FourRanks.Paper.γ - 0.244) * f₁ + (FourRanks.Paper.γ - 0.267) * f₂ ≤ FourRanks.Paper.γ - FourRanks.loss rank v) ∧
+    (FourRanks.Paper.γ - 0.274) * (f₁ + f₂) ≤ FourRanks.Paper.γ - FourRanks.loss rank v ∧ f₁ + f₂ < 1 / 8
+FourRanks.Paper.all_rankings {m : ℕ} (hm : 2 ≤ m) {p : Fin m → ℝ} (hp : FourRanks.lottery p) :
+  (∀ (a : Fin m),
+      FourRanks.row (FourRanks.matrix (FourRanks.everyone m) fun x => 1 / ↑(Fintype.card (Equiv.Perm (Fin m)))) a p ≤
+        FourRanks.loss (FourRanks.everyone m) fun x => 1 / ↑(Fintype.card (Equiv.Perm (Fin m)))) ↔
+    ∀ (a : Fin m), p a = 1 / ↑m
+FourRanks.Paper.thm_stab {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v)
+  (allowed : ∀ (i : V), Function.Injective (rank i) ∨ FourRanks.Core.Insert.Prefix 4 (rank i))
+  (near : FourRanks.Paper.γ - 1 / 10 ^ 10 ≤ FourRanks.loss rank v) :
+  ∃ e,
+    FourRanks.otherShare rank v e ≤ 10 ^ 6 * (FourRanks.Paper.γ - FourRanks.loss rank v) ∧
+      ∀ (i : Fin 3),
+        |FourRanks.startShare rank v e (FourRanks.main3 i) / (1 - FourRanks.otherShare rank v e) -
+              FourRanks.limitShare FourRanks.Paper.γ i| ≤
+          500 * √(FourRanks.Paper.γ - FourRanks.loss rank v)
+FourRanks.Paper.thm_stab_converse {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v)
+  (allowed : ∀ (i : V), Function.Injective (rank i) ∨ FourRanks.Core.Insert.Prefix 4 (rank i)) (e : Fin 3 ↪ A) {δ : ℝ}
+  (small : δ ≤ 1 / 512)
+  (near :
+    ∀ (i : Fin 3),
+      |FourRanks.startShare rank v e (FourRanks.main3 i) / (1 - FourRanks.otherShare rank v e) -
+            FourRanks.limitShare FourRanks.Paper.γ i| ≤
+        δ) :
+  FourRanks.Paper.γ - FourRanks.loss rank v ≤ FourRanks.otherShare rank v e + 4 * δ ^ 2
+FourRanks.Paper.attaining_profiles {A V : Type} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype V] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v)
+  (allowed : ∀ (i : V), Function.Injective (rank i) ∨ FourRanks.Core.Insert.Prefix 4 (rank i)) :
+  FourRanks.loss rank v = FourRanks.Paper.γ ↔
+    ∃ e, ∀ (i : Fin 3), FourRanks.startShare rank v e (FourRanks.main3 i) = FourRanks.limitShare FourRanks.Paper.γ i
+FourRanks.Paper.large_electorates {m n : ℕ} (hm : 3 ≤ m) (hn : 10 ^ 6 < n) {rank : Fin n → Fin m → ℕ}
+  (inj : ∀ (i : Fin n), Function.Injective (rank i))
+  (worst_case : FourRanks.loss rank (FourRanks.equal n) = FourRanks.Paper.R n m) :
+  ∃ e,
+    (∀ (i : Fin n), ∃ j, FourRanks.Begins e (rank i) (FourRanks.main3 j)) ∧
+      ∀ (j : Fin 3),
+        |↑{i | FourRanks.Begins e (rank i) (FourRanks.main3 j)}.card - FourRanks.limitShare FourRanks.Paper.γ j * ↑n| ≤
+          500
+FourRanks.Paper.cor_finite {m n : ℕ} (hm : 3 ≤ m) (hn : n = 3 ∨ 5 ≤ n) {rank : Fin n → Fin m → ℕ}
+  (inj : ∀ (i : Fin n), Function.Injective (rank i)) :
+  FourRanks.loss rank (FourRanks.equal n) = FourRanks.Paper.R n m ↔
+    ∃ e,
+      (∀ (i : Fin n), FourRanks.Solve.Clean (Finset.map e Finset.univ) (rank i)) ∧
+        FourRanks.loss (fun i => rank i ∘ ⇑e) (FourRanks.equal n) = FourRanks.Paper.R n 3
+FourRanks.Paper.finite_formula :
+  (∀ (n : ℕ),
+      0 < n →
+        IsGreatest {x | ∃ c, FourRanks.voters3 c = n ∧ FourRanks.loss FourRanks.Core.orders (FourRanks.shares c) = x}
+          (FourRanks.Paper.R n 3)) ∧
+    ∀ (c : Fin 6 → ℕ),
+      ((∀ (a : Fin 3), 0 ≤ FourRanks.rival c a) →
+          0 < FourRanks.scale3 c →
+            ↑(FourRanks.cost3 c) / ↑(FourRanks.scale3 c) ≤ FourRanks.loss FourRanks.Core.orders (FourRanks.shares c)) ∧
+        (0 < FourRanks.voters3 c →
+          1 / 4 < FourRanks.loss FourRanks.Core.orders (FourRanks.shares c) →
+            (∀ (a : Fin 3), 0 < FourRanks.rival c a) ∧
+              0 < FourRanks.scale3 c ∧
+                FourRanks.loss FourRanks.Core.orders (FourRanks.shares c) =
+                  ↑(FourRanks.cost3 c) / ↑(FourRanks.scale3 c))
+FourRanks.Paper.integer_profiles {n : ℕ} (hn : n = 3 ∨ 5 ≤ n) : 18 / 65 ≤ FourRanks.Paper.R n 3
+FourRanks.Paper.table_values :
+  (∀ n ∈ List.range' 3 98, ∃ r ∈ FourRanks.Table.table, r.voters = n) ∧
+    ∀ r ∈ FourRanks.Table.table,
+      (∀ (m : ℕ), 3 ≤ m → FourRanks.Paper.R r.voters m = ↑r.num / ↑r.den) ∧
+        FourRanks.voters3 r.counts = r.voters ∧
+          FourRanks.loss FourRanks.Core.orders (FourRanks.shares r.counts) = ↑r.num / ↑r.den
+FourRanks.Paper.small_electorates :
+  (∀ (m : ℕ), 0 < m → FourRanks.Paper.R 1 m = 0) ∧
+    (∀ (m : ℕ), 2 ≤ m → FourRanks.Paper.R 2 m = 1 / 4) ∧
+      (∀ (m : ℕ), 3 ≤ m → FourRanks.Paper.R 4 m = 3 / 11) ∧
+        ∀ (n : ℕ), 0 < n → FourRanks.Paper.R n 2 = ↑(n ^ 2 / 4) / ↑n ^ 2
+FourRanks.Paper.four_voter_gap :
+  FourRanks.loss FourRanks.Examples.cycle (FourRanks.equal 4) = 11 / 40 ∧
+    11 / 40 ≤ FourRanks.Paper.Rs 4 4 6 ∧ FourRanks.Paper.R 4 6 = 3 / 11
+FourRanks.Paper.lem_finitegap {n : ℕ} (hn : 35 ≤ n) :
+  0.27821 < FourRanks.Paper.R n 3 ∧
+    ↑n * (FourRanks.Paper.γ - FourRanks.Paper.R n 3) < 43e-4 ∧ 43e-4 < FourRanks.Paper.γ - 0.274
+FourRanks.Paper.worst_truncations {m n : ℕ} (hm : 3 ≤ m) (hn : 35 ≤ n) {rank' : Fin n → Fin m → ℕ}
+  (pre : ∀ (i : Fin n), FourRanks.Core.Insert.Prefix 4 (rank' i)) :
+  FourRanks.loss rank' (FourRanks.equal n) = FourRanks.Paper.Rs 4 n m ↔
+    ∃ rank,
+      (∀ (i : Fin n), Function.Injective (rank i)) ∧
+        (∀ (i : Fin n), FourRanks.Solve.Completes (rank i) (rank' i)) ∧
+          FourRanks.loss rank (FourRanks.equal n) = FourRanks.Paper.R n m
+FourRanks.Paper.thm_short :
+  FourRanks.Paper.C 1 = 1 / 2 ∧
+    FourRanks.Paper.C 2 = 1 / 3 ∧
+      FourRanks.Paper.C 3 = 2 / 7 ∧
+        (∀ (s : ℕ), 4 ≤ s → FourRanks.Paper.C s = FourRanks.Paper.γ) ∧ FourRanks.Paper.Rs 3 3 5 = 2 / 7
+FourRanks.Paper.first_choices {m : ℕ} (hm : 2 ≤ m) :
+  (∀ (n : ℕ), 0 < n → FourRanks.Paper.Rs 1 n m ≤ (1 - 1 / ↑m) / 2) ∧ FourRanks.Paper.Rs 1 m m = (1 - 1 / ↑m) / 2
+FourRanks.Paper.lem_three_names :
+  ∃ c,
+    0 < c ∧
+      ∀ {A : Type} [inst : Fintype A] [inst_1 : DecidableEq A] {q : A → ℝ},
+        FourRanks.lottery q →
+          ∀ (g : Fin 4 → A),
+            Function.Injective g →
+              (∀ (i j : Fin 4), i ≤ j → q (g j) ≤ q (g i)) →
+                (∀ x ∉ Set.range g, q x ≤ q (g 3)) →
+                  ∃ p,
+                    FourRanks.lottery p ∧
+                      ∀ (r : A → ℕ),
+                        FourRanks.Core.Insert.Prefix 3 r →
+                          FourRanks.form (FourRanks.entry r) q p ≤
+                            2 / 7 - c * (∑ x, |q x - FourRanks.Three.goal g x|) ^ 2
+FourRanks.Paper.lem_three :
+  ∃ c,
+    0 < c ∧
+      ∀ (m : ℕ) (q : Fin m → ℝ),
+        FourRanks.lottery q →
+          Antitone q →
+            ∃ p,
+              FourRanks.lottery p ∧
+                ∀ (r : Fin m → ℕ),
+                  FourRanks.Core.Insert.Prefix 3 r →
+                    FourRanks.form (FourRanks.entry r) q p ≤
+                      2 / 7 -
+                        c *
+                          (∑ i ∈ Finset.range (max m 4), |FourRanks.Paper.extended q i - FourRanks.Paper.extremal i|) ^
+                            2
+FourRanks.Paper.thm_three {A V : Type} [Fintype A] [DecidableEq A] [Fintype V] [Nonempty A] {rank : V → A → ℕ}
+  {v : V → ℝ} (hv : FourRanks.lottery v) (used : ∀ (i : V), 0 < v i)
+  (pre : ∀ (i : V), FourRanks.Core.Insert.Prefix 3 (rank i)) :
+  FourRanks.loss rank v ≤ 2 / 7 ∧
+    (FourRanks.loss rank v = 2 / 7 ↔
+      ∃ g,
+        Function.Injective g ∧
+          (∀ (i : V), ∃ k, FourRanks.Three.Kind g k (rank i)) ∧
+            ∀ (k : Fin 3), ∑ i, v i * FourRanks.Three.hit g k (rank i) = 1 / 3)
+FourRanks.Paper.thm_three_near :
+  ∃ C,
+    0 < C ∧
+      ∀ {A V : Type} [inst : Fintype A] [DecidableEq A] [Nonempty A] [inst_3 : Fintype V] {rank : V → A → ℕ} {v : V → ℝ}
+        {ε : ℝ},
+        FourRanks.lottery v →
+          (∀ (i : V), FourRanks.Core.Insert.Prefix 3 (rank i)) →
+            0 ≤ ε →
+              ε ≤ 1 / 200 →
+                2 / 7 - ε ≤ FourRanks.loss rank v →
+                  ∃ g,
+                    Function.Injective g ∧ ∀ (k : Fin 3), |∑ i, v i * FourRanks.Three.hit g k (rank i) - 1 / 3| ≤ C * √ε
+FourRanks.Paper.root_scale {δ : ℝ} (hδ : 0 < δ) :
+  ∃ n rank ε,
+    0 < ε ∧
+      ε ≤ δ ∧
+        (∀ (i : Fin n), FourRanks.Core.Insert.Prefix 3 (rank i)) ∧
+          2 / 7 - ε ≤ FourRanks.loss rank (FourRanks.equal n) ∧
+            ∀ (g : Fin 4 → Fin 5) (k : Fin 3),
+              √ε / 3 ≤ |∑ i, FourRanks.equal n i * FourRanks.Three.hit g k (rank i) - 1 / 3|
+FourRanks.Paper.thm_threefinite_zero {m t : ℕ} (hm : 5 ≤ m) (ht : 0 < t) :
+  2 / 7 - FourRanks.Paper.Rs 3 (3 * t) m = 0 ∧
+    ∀ (rank : Fin (3 * t) → Fin m → ℕ),
+      (∀ (i : Fin (3 * t)), FourRanks.Core.Insert.Prefix 3 (rank i)) →
+        (FourRanks.loss rank (FourRanks.equal (3 * t)) = FourRanks.Paper.Rs 3 (3 * t) m ↔
+          ∃ g,
+            Function.Injective g ∧
+              (∀ (i : Fin (3 * t)), ∃ k, FourRanks.Three.Kind g k (rank i)) ∧
+                ∀ (k : Fin 3), (FourRanks.Three.voters fun i => FourRanks.Three.Kind g k (rank i)) = t)
+FourRanks.Paper.thm_threefinite :
+  ∃ T,
+    ∀ (m : ℕ),
+      5 ≤ m →
+        ∀ (t : ℕ),
+          T ≤ t →
+            (∀ (n : ℕ),
+                n = 3 * t + 1 →
+                  2 / 7 - FourRanks.Paper.Rs 3 n m = 108 / (7 * (35 * ↑n ^ 2 + 14 * ↑n + 5)) ∧
+                    ∀ (rank : Fin n → Fin m → ℕ),
+                      (∀ (i : Fin n), FourRanks.Core.Insert.Prefix 3 (rank i)) →
+                        (FourRanks.loss rank (FourRanks.equal n) = FourRanks.Paper.Rs 3 n m ↔
+                          ∃ g, Function.Injective g ∧ FourRanks.Three.ShapeOne g rank t)) ∧
+              ∀ (n : ℕ),
+                n = 3 * t + 2 →
+                  2 / 7 - FourRanks.Paper.Rs 3 n m =
+                      3 * (1205 * ↑n ^ 2 - 164 * ↑n + 287) / (56 * ↑n * (5 * ↑n - 1) * (35 * ↑n ^ 2 + 7 * ↑n + 8)) ∧
+                    ∀ (rank : Fin n → Fin m → ℕ),
+                      (∀ (i : Fin n), FourRanks.Core.Insert.Prefix 3 (rank i)) →
+                        (FourRanks.loss rank (FourRanks.equal n) = FourRanks.Paper.Rs 3 n m ↔
+                          ∃ g, Function.Injective g ∧ FourRanks.Three.ShapeTwo g rank t)
+def FourRanks.loss : {A V : Type} → [Fintype A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → ℝ :=
+fun {A V} [Fintype A] [Fintype V] rank v =>
+  sInf {b | ∃ p, FourRanks.lottery p ∧ FourRanks.Core.Insert.Bounds rank v p b false}
+def FourRanks.exactLoss : {A V : Type} → [Fintype A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → ℝ :=
+fun {A V} [Fintype A] [Fintype V] rank v =>
+  sInf {b | ∃ p, FourRanks.lottery p ∧ FourRanks.Core.Insert.Bounds rank v p b true}
+def FourRanks.equal : (n : ℕ) → Fin n → ℝ :=
+fun n x => 1 / ↑n
+def FourRanks.losses : {m : ℕ} → ((Fin m → ℕ) → Prop) → ℕ → Set ℝ :=
+fun {m} kind n => {x | ∃ rank, (∀ (i : Fin n), kind (rank i)) ∧ FourRanks.loss rank (FourRanks.equal n) = x}
+def FourRanks.worst : {m : ℕ} → ((Fin m → ℕ) → Prop) → ℕ → ℝ :=
+fun {m} kind n => sSup (FourRanks.losses kind n)
+def FourRanks.matrix : {A V : Type} → [Fintype A] → [Fintype V] → [DecidableEq A] → (V → A → ℕ) → (V → ℝ) → A → A → ℝ :=
+fun {A V} [Fintype A] [Fintype V] [DecidableEq A] rank v a j => ∑ i, v i * FourRanks.entry (rank i) a j
+def FourRanks.row : {A B : Type} → [Fintype B] → (A → B → ℝ) → A → (B → ℝ) → ℝ :=
+fun {A B} [Fintype B] K a p => ∑ j, p j * K a j
+def FourRanks.form : {R C : Type} → [Fintype R] → [Fintype C] → (R → C → ℝ) → (R → ℝ) → (C → ℝ) → ℝ :=
+fun {R C} [Fintype R] [Fintype C] K x y => ∑ i, ∑ j, x i * y j * K i j
+def FourRanks.Core.Insert.pos : {A : Type} → [Fintype A] → [DecidableEq A] → (A → ℕ) → A → ℕ :=
+fun {A} [Fintype A] [DecidableEq A] r i => (FourRanks.top r i).card
+structure FourRanks.Reports {A : Type} {s : ℕ} (r : A → ℕ) (e : Fin s → A) : Prop
+number of parameters: 4
+fields:
+  FourRanks.Reports.ordered : StrictMono (r ∘ e)
+  FourRanks.Reports.first : ∀ x ∉ Set.range e, ∀ (i : Fin s), r (e i) < r x
+  FourRanks.Reports.tied : ∀ x ∉ Set.range e, ∀ y ∉ Set.range e, r x = r y
+constructor:
+  FourRanks.Reports.mk {A : Type} {s : ℕ} {r : A → ℕ} {e : Fin s → A} (ordered : StrictMono (r ∘ e))
+    (first : ∀ x ∉ Set.range e, ∀ (i : Fin s), r (e i) < r x) (tied : ∀ x ∉ Set.range e, ∀ y ∉ Set.range e, r x = r y) :
+    FourRanks.Reports r e
+def FourRanks.Paper.γ : ℝ :=
+FourRanks.Core.sharp_exists.choose
+@[reducible] def FourRanks.Paper.R : ℕ → ℕ → ℝ :=
+fun n m => FourRanks.worst Function.Injective n
+@[reducible] def FourRanks.Paper.Rs : ℕ → ℕ → ℕ → ℝ :=
+fun s n m => FourRanks.worst (FourRanks.Core.Insert.Prefix s) n
+def FourRanks.Paper.C : ℕ → ℝ :=
+fun s => sSup {x | ∃ n m, 0 < n ∧ 2 ≤ m ∧ FourRanks.Paper.Rs s n m = x}
+def FourRanks.Core.vec : {α : Type} → α → α → α → Fin 3 → α :=
+fun {α} x y z i =>
+  match ↑i with
+  | 0 => x
+  | 1 => y
+  | x => z
+def FourRanks.Core.vec6 : {α : Type} → α → α → α → α → α → α → Fin 6 → α :=
+fun {α} x y z r s t i =>
+  match ↑i with
+  | 0 => x
+  | 1 => y
+  | 2 => z
+  | 3 => r
+  | 4 => s
+  | x => t
+def FourRanks.Core.orders : Fin 6 → Fin 3 → ℕ :=
+FourRanks.Core.vec6 (FourRanks.Core.vec 1 3 2) (FourRanks.Core.vec 3 1 2) (FourRanks.Core.vec 3 2 1)
+  (FourRanks.Core.vec 1 2 3) (FourRanks.Core.vec 2 1 3) (FourRanks.Core.vec 2 3 1)
+structure FourRanks.Core.Triangle (a b c : ℝ) : Prop
+number of parameters: 3
+fields:
+  FourRanks.Core.Triangle.total : a + b + c = 1
+  FourRanks.Core.Triangle.ab : b ≤ a
+  FourRanks.Core.Triangle.bc : c ≤ b
+  FourRanks.Core.Triangle.low : 22 / 100 ≤ c
+constructor:
+  FourRanks.Core.Triangle.mk {a b c : ℝ} (total : a + b + c = 1) (ab : b ≤ a) (bc : c ≤ b) (low : 22 / 100 ≤ c) :
+    FourRanks.Core.Triangle a b c
+def FourRanks.Core.D : ℝ → ℝ → ℝ → ℝ :=
+fun a b c => (a + c / 2) * b * (c + b / 2) + a * (b + c / 2) * c
+def FourRanks.Core.Z : ℝ → ℝ → ℝ :=
+fun a b => (1 - a) * (3 + a - b) / 4
+def FourRanks.Core.win : ℝ → ℝ → ℝ → Fin 3 → ℝ :=
+fun a b c =>
+  FourRanks.Core.vec (FourRanks.Core.x₁ a b c / FourRanks.Core.Z a b) (FourRanks.Core.x₂ a b / FourRanks.Core.Z a b)
+    (FourRanks.Core.x₃ a c / FourRanks.Core.Z a b)
+def FourRanks.Core.freq : ℝ → ℝ → ℝ → Fin 6 → ℝ :=
+fun a b c =>
+  FourRanks.Core.vec6 (FourRanks.Core.y₁ a / FourRanks.Core.Z a b) (FourRanks.Core.y₂ a c / FourRanks.Core.Z a b)
+    (FourRanks.Core.y₃ a b c / FourRanks.Core.Z a b) 0 0 0
+def FourRanks.Core.x₁ : ℝ → ℝ → ℝ → ℝ :=
+fun a b c => a * (1 - a) - b * c / 2
+def FourRanks.Core.x₂ : ℝ → ℝ → ℝ :=
+fun a b => (a ^ 2 - a - b ^ 2 + 2 * b) / 2
+def FourRanks.Core.x₃ : ℝ → ℝ → ℝ :=
+fun a c => (2 * a ^ 2 + a * c - 2 * a + 3 * c) / 4
+def FourRanks.Core.y₁ : ℝ → ℝ :=
+fun a => (1 - a) ^ 2 / 2
+def FourRanks.Core.y₂ : ℝ → ℝ → ℝ :=
+fun a c => c * (3 * a + c + 1) / 4
+def FourRanks.Core.y₃ : ℝ → ℝ → ℝ → ℝ :=
+fun a b c => a * b - c ^ 2 / 4
+def FourRanks.Core.linear : ℝ → ℝ → ℝ :=
+fun w u => 10 * u ^ 2 + 3 * u * w - 8 * u + 9 * w - 2
+def FourRanks.Core.U : ℝ → ℝ :=
+fun w => (130115 * w ^ 4 + 944226 * w ^ 3 + 142625888 * w ^ 2 + 2205896736 * w - 619210656) / 717842016
+def FourRanks.Core.V : ℝ → ℝ :=
+fun w => FourRanks.Core.linear w (FourRanks.Core.U w) / (2 * (7 - FourRanks.Core.U w))
+def FourRanks.Core.X : ℝ → ℝ → ℝ :=
+fun u v => (1 + 2 * u + v) / 3
+def FourRanks.Core.Y : ℝ → ℝ → ℝ :=
+fun u v => (1 - u + v) / 3
+def FourRanks.Core.W : ℝ → ℝ → ℝ :=
+fun u v => (1 - u - 2 * v) / 3
+def FourRanks.topA : ℝ → ℝ :=
+fun g => FourRanks.Core.X (FourRanks.Core.U g) (FourRanks.Core.V g)
+def FourRanks.topB : ℝ → ℝ :=
+fun g => FourRanks.Core.Y (FourRanks.Core.U g) (FourRanks.Core.V g)
+def FourRanks.topC : ℝ → ℝ :=
+fun g => FourRanks.Core.W (FourRanks.Core.U g) (FourRanks.Core.V g)
+def FourRanks.limitA : ℝ → ℝ :=
+fun g =>
+  FourRanks.Core.y₁ (FourRanks.Core.X (FourRanks.Core.U g) (FourRanks.Core.V g)) /
+    FourRanks.Core.Z (FourRanks.Core.X (FourRanks.Core.U g) (FourRanks.Core.V g))
+      (FourRanks.Core.Y (FourRanks.Core.U g) (FourRanks.Core.V g))
+def FourRanks.limitB : ℝ → ℝ :=
+fun g =>
+  FourRanks.Core.y₂ (FourRanks.Core.X (FourRanks.Core.U g) (FourRanks.Core.V g))
+      (FourRanks.Core.W (FourRanks.Core.U g) (FourRanks.Core.V g)) /
+    FourRanks.Core.Z (FourRanks.Core.X (FourRanks.Core.U g) (FourRanks.Core.V g))
+      (FourRanks.Core.Y (FourRanks.Core.U g) (FourRanks.Core.V g))
+def FourRanks.limitShare : ℝ → Fin 3 → ℝ :=
+fun g => FourRanks.Core.vec (FourRanks.limitA g) (FourRanks.limitB g) (1 - FourRanks.limitA g - FourRanks.limitB g)
+def FourRanks.Shows : ℝ → ℝ → Prop :=
+fun x d => |x - d| ≤ 5 / 10 ^ 6
+structure FourRanks.Core.Insert.Program.Listed {A : Type} [Fintype A] (r : A → ℕ) (D : Finset A) : Prop
+number of parameters: 4
+fields:
+  FourRanks.Core.Insert.Program.Listed.size : D.card = min 4 (Fintype.card A)
+  FourRanks.Core.Insert.Program.Listed.unique : Set.InjOn r ↑D
+  FourRanks.Core.Insert.Program.Listed.first : ∀ i ∈ D, ∀ j ∉ D, r i < r j
+  FourRanks.Core.Insert.Program.Listed.tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j
+constructor:
+  FourRanks.Core.Insert.Program.Listed.mk {A : Type} [Fintype A] {r : A → ℕ} {D : Finset A}
+    (size : D.card = min 4 (Fintype.card A)) (unique : Set.InjOn r ↑D) (first : ∀ i ∈ D, ∀ j ∉ D, r i < r j)
+    (tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j) : FourRanks.Core.Insert.Program.Listed r D
+def FourRanks.Paper.Close : {A V : Type} → [Fintype A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → Prop :=
+fun {A V} [Fintype A] [Fintype V] rank v =>
+  (∀ (i : V), Function.Injective (rank i)) ∧ 18 / 65 ≤ FourRanks.loss rank v ∨
+    (∀ (i : V), FourRanks.Core.Insert.Prefix 4 (rank i)) ∧ 0.27821 ≤ FourRanks.loss rank v
+def FourRanks.Paper.extended : {m : ℕ} → (Fin m → ℝ) → ℕ → ℝ :=
+fun {m} q i => if h : i < m then q ⟨i, h⟩ else 0
+def FourRanks.Paper.extremal : ℕ → ℝ :=
+fun i => if i < 3 then 2 / 7 else if i = 3 then 1 / 7 else 0
+def FourRanks.Solve.topTwo : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → A → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank v x =>
+  ∑ i, v i * if FourRanks.Core.Insert.pos (rank i) x ≤ 2 then 1 else 0
+def FourRanks.Solve.Lead : {A : Type} → [Fintype A] → [DecidableEq A] → Finset A → (A → ℕ) → Prop :=
+fun {A} [Fintype A] [DecidableEq A] S r => ∃ i ∈ S, FourRanks.Core.Insert.pos r i = 1
+def FourRanks.Solve.Clean : {A : Type} → [Fintype A] → [DecidableEq A] → Finset A → (A → ℕ) → Prop :=
+fun {A} [Fintype A] [DecidableEq A] S r =>
+  ∃ i ∈ S, ∃ j ∈ S, FourRanks.Core.Insert.pos r i = 1 ∧ FourRanks.Core.Insert.pos r j = 2
+def FourRanks.Solve.outer : {A : Type} → [Fintype A] → [DecidableEq A] → Finset A → (A → ℕ) → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] S r => if FourRanks.Solve.Lead S r then 0 else 1
+def FourRanks.Solve.early : {A : Type} → [Fintype A] → [DecidableEq A] → Finset A → (A → ℕ) → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] S r => if FourRanks.Solve.Clean S r then 0 else 1
+def FourRanks.Solve.outerShare : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → Finset A → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank v S => ∑ i, v i * FourRanks.Solve.outer S (rank i)
+def FourRanks.Solve.earlyShare : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → Finset A → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank v S => ∑ i, v i * FourRanks.Solve.early S (rank i)
+def FourRanks.Solve.Completes : {A : Type} → (A → ℕ) → (A → ℕ) → Prop :=
+fun {A} r r' => ∀ (a b : A), r' a < r' b → r a < r b
+def FourRanks.Begins : {A : Type} → [Fintype A] → [DecidableEq A] → (Fin 3 ↪ A) → (A → ℕ) → Fin 6 → Prop :=
+fun {A} [Fintype A] [DecidableEq A] e r j =>
+  ∀ (x : Fin 3), FourRanks.Core.orders j x ≤ 2 → FourRanks.Core.Insert.pos r (e x) = FourRanks.Core.orders j x
+def FourRanks.main3 : Fin 3 → Fin 6 :=
+fun i => Fin.castLE FourRanks.main3._proof_1 i
+def FourRanks.startShare : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → (Fin 3 ↪ A) → Fin 6 → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank v e j =>
+  ∑ i, v i * if FourRanks.Begins e (rank i) j then 1 else 0
+def FourRanks.otherShare : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → (Fin 3 ↪ A) → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank v e => 1 - ∑ i, FourRanks.startShare rank v e (FourRanks.main3 i)
+def FourRanks.everyone : (m : ℕ) → Equiv.Perm (Fin m) → Fin m → ℕ :=
+fun m σ x => ↑(σ x)
+def FourRanks.voters3 : (Fin 6 → ℕ) → ℕ :=
+fun c => ∑ j, c j
+def FourRanks.tally : (Fin 6 → ℕ) → Fin 3 → Fin 3 → ℕ :=
+fun c a b =>
+  match ↑a, ↑b with
+  | 0, 1 => 2 * (c 0 + c 3) + c 5
+  | 0, 2 => 2 * (c 0 + c 3) + c 4
+  | 1, 0 => 2 * (c 1 + c 4) + c 2
+  | 1, 2 => 2 * (c 1 + c 4) + c 3
+  | 2, 0 => 2 * (c 2 + c 5) + c 1
+  | 2, 1 => 2 * (c 2 + c 5) + c 0
+  | x, x_1 => 0
+def FourRanks.rival : (Fin 6 → ℕ) → Fin 3 → ℤ :=
+fun c =>
+  have t := fun a b => ↑(FourRanks.tally c a b);
+  FourRanks.Core.vec (t 1 2 * t 2 0 + t 1 0 * t 2 1 - t 1 2 * t 2 1) (t 0 2 * t 2 1 + t 0 1 * t 2 0 - t 0 2 * t 2 0)
+    (t 0 1 * t 1 2 + t 0 2 * t 1 0 - t 0 1 * t 1 0)
+def FourRanks.cost3 : (Fin 6 → ℕ) → ℤ :=
+fun c =>
+  have t := fun a b => ↑(FourRanks.tally c a b);
+  t 0 1 * t 1 2 * t 2 0 + t 0 2 * t 1 0 * t 2 1
+def FourRanks.scale3 : (Fin 6 → ℕ) → ℤ :=
+fun c => 2 * ↑(FourRanks.voters3 c) * (FourRanks.rival c 0 + FourRanks.rival c 1 + FourRanks.rival c 2)
+structure FourRanks.Table.Row : Type
+number of parameters: 0
+fields:
+  FourRanks.Table.Row.voters : ℕ
+  FourRanks.Table.Row.num : ℕ
+  FourRanks.Table.Row.den : ℕ
+  FourRanks.Table.Row.abc : ℕ
+  FourRanks.Table.Row.acb : ℕ
+  FourRanks.Table.Row.bac : ℕ
+  FourRanks.Table.Row.bca : ℕ
+  FourRanks.Table.Row.cab : ℕ
+  FourRanks.Table.Row.cba : ℕ
+constructor:
+  FourRanks.Table.Row.mk (voters num den abc acb bac bca cab cba : ℕ) : FourRanks.Table.Row
+def FourRanks.Table.Row.counts : FourRanks.Table.Row → Fin 6 → ℕ :=
+fun r => FourRanks.Core.vec6 r.acb r.bca r.cba r.abc r.bac r.cab
+def FourRanks.Table.table : List FourRanks.Table.Row :=
+FourRanks.Table.rows1 ++ FourRanks.Table.rows2 ++ FourRanks.Table.rows3 ++ FourRanks.Table.rows4 ++
+    FourRanks.Table.rows5 ++
+  FourRanks.Table.rows6
+def FourRanks.Examples.cycle : Fin 4 → Fin 6 → ℕ :=
+![![1, 2, 5, 5, 3, 4], ![5, 1, 2, 5, 3, 4], ![5, 5, 1, 2, 3, 4], ![2, 5, 5, 1, 3, 4]]
+def FourRanks.Three.bar : ℕ → ℕ :=
+fun u => [2, 2, 2, 1].getD u 0
+def FourRanks.Three.goal : {A : Type} → [DecidableEq A] → (Fin 4 → A) → A → ℝ :=
+fun {A} [DecidableEq A] e x => ∑ i, if e i = x then ↑(FourRanks.Three.bar ↑i) / 7 else 0
+def FourRanks.Three.Kind : {A : Type} → (Fin 4 → A) → Fin 3 → (A → ℕ) → Prop :=
+fun {A} g k r => ∃ x ∉ Set.range g, FourRanks.Reports r ![g k.castSucc, g 3, x]
+def FourRanks.Three.hit : {A : Type} → (Fin 4 → A) → Fin 3 → (A → ℕ) → ℝ :=
+fun {A} g k r => if FourRanks.Three.Kind g k r then 1 else 0
+def FourRanks.Three.voters : {n : ℕ} → (Fin n → Prop) → ℕ :=
+fun {n} P => (Finset.filter P Finset.univ).card
+def FourRanks.Three.Turn : {A : Type} → (Fin 4 → A) → Fin 3 → Fin 3 → (A → ℕ) → Prop :=
+fun {A} g i j r => ∃ x ∉ Set.range g, FourRanks.Reports r ![g i.castSucc, g j.castSucc, x]
+def FourRanks.Three.ShapeOne : {A : Type} → {n : ℕ} → (Fin 4 → A) → (Fin n → A → ℕ) → ℕ → Prop :=
+fun {A} {n} g rank t =>
+  (∀ (i : Fin n), ∃ k, FourRanks.Three.Kind g k (rank i)) ∧
+    (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 0 (rank i)) = t ∧
+      (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 1 (rank i)) = t ∧
+        (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 2 (rank i)) = t + 1
+def FourRanks.Three.ShapeTwo : {A : Type} → {n : ℕ} → (Fin 4 → A) → (Fin n → A → ℕ) → ℕ → Prop :=
+fun {A} {n} g rank t =>
+  (∀ (i : Fin n), FourRanks.Three.Turn g 1 0 (rank i) ∨ ∃ k, FourRanks.Three.Kind g k (rank i)) ∧
+    (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 0 (rank i)) = t ∧
+      (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 1 (rank i)) = t ∧
+        (FourRanks.Three.voters fun i => FourRanks.Three.Kind g 2 (rank i)) = t + 1 ∧
+          (FourRanks.Three.voters fun i => FourRanks.Three.Turn g 1 0 (rank i)) = 1
+FourRanks.Three.hull1_ok : FourRanks.Three.Certified FourRanks.Three.hull1 true
+FourRanks.Three.hull2_ok : FourRanks.Three.Certified FourRanks.Three.hull2 true
+FourRanks.Three.hull3_ok : FourRanks.Three.Certified FourRanks.Three.hull3 true
+FourRanks.Three.hull4_ok : FourRanks.Three.Certified FourRanks.Three.hull4 true
+FourRanks.Three.hull5_ok : FourRanks.Three.Certified FourRanks.Three.hull5 false
+FourRanks.Three.hull6_ok : FourRanks.Three.Certified FourRanks.Three.hull6 false
+FourRanks.Three.hull7_ok : FourRanks.Three.Certified FourRanks.Three.hull7 false
+FourRanks.Three.hull8_ok : FourRanks.Three.Certified FourRanks.Three.hull8 false
+FourRanks.Three.hull9_ok : FourRanks.Three.Certified FourRanks.Three.hull9 false
+FourRanks.FourVoters.sorted_check (i j k : Fin FourRanks.FourVoters.orders4.length) :
+  i ≤ j →
+    j ≤ k →
+      ∃ w ∈ FourRanks.FourVoters.lotteries4,
+        FourRanks.FourVoters.Fits FourRanks.FourVoters.orders4[i] FourRanks.FourVoters.orders4[j]
+          FourRanks.FourVoters.orders4[k] w
+FourRanks.close_check (n : ℕ) :
+  n ∈ List.range' 27 229 → ∃ c ∈ FourRanks.trials n, FourRanks.Usable n c ∧ FourRanks.Close n c
+FourRanks.closer_check (n : ℕ) :
+  n ∈ List.range' 35 221 → ∃ c ∈ FourRanks.trials n, FourRanks.Usable n c ∧ FourRanks.Closer n c
+FourRanks.Three.box_check (y : Fin 3 → Fin 3) :
+  2 * ∑ i, ↑(y i) ≤ 5 →
+    ∀ (z : Fin 6 → Fin 2),
+      2 * ∑ i, ↑(y i) + 3 * ∑ i, ↑(z i) ≤ 5 →
+        ∀ (a : Fin 3 → Fin 2),
+          FourRanks.Three.Settled
+            (FourRanks.Three.boxed ↑(a 0) ↑(a 1) ↑(a 2) ↑(y 0) ↑(y 1) ↑(y 2) ↑(z 0) ↑(z 1) ↑(z 2) ↑(z 3) ↑(z 4) ↑(z 5))
+            (∑ i, ↑(a i))
+FourRanks.Table.good1 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows1 → r.Good
+FourRanks.Table.good2 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows2 → r.Good
+FourRanks.Table.good3 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows3 → r.Good
+FourRanks.Table.good4 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows4 → r.Good
+FourRanks.Table.good5 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows5 → r.Good
+FourRanks.Table.good6 (r : FourRanks.Table.Row) : r ∈ FourRanks.Table.rows6 → r.Good
+structure FourRanks.Three.Hull : Type
+number of parameters: 0
+fields:
+  FourRanks.Three.Hull.names : ℕ
+  FourRanks.Three.Hull.vertex : List (List ℕ)
+  FourRanks.Three.Hull.weight : List (List (List ℕ))
+constructor:
+  FourRanks.Three.Hull.mk (names : ℕ) (vertex : List (List ℕ)) (weight : List (List (List ℕ))) : FourRanks.Three.Hull
+def FourRanks.Three.Hull.size : FourRanks.Three.Hull → ℕ :=
+fun H => H.vertex.length
+def FourRanks.Three.Hull.rival : FourRanks.Three.Hull → ℕ → ℕ → ℕ :=
+fun H i u => (H.vertex.getD i []).getD u 0
+def FourRanks.Three.Hull.win : FourRanks.Three.Hull → ℕ → ℕ → ℕ → ℕ :=
+fun H j k u => ((H.weight.getD (min j k) []).getD (max j k - min j k) []).getD u 0
+def FourRanks.Three.left.{u_1} : {R : Type u_1} → [CommSemiring R] → ℕ → (ℕ → R) → Finset ℕ → R :=
+fun {R} [CommSemiring R] n w S => ∑ v ∈ Finset.range n \ S, w v
+def FourRanks.Three.cost.{u_1} : {R : Type u_1} → [CommSemiring R] → ℕ → (ℕ → R) → (ℕ → R) → ℕ → ℕ → ℕ → R :=
+fun {R} [CommSemiring R] n y w a b c =>
+  12 * (y a * FourRanks.Three.left n w {a}) + 6 * (y b * FourRanks.Three.left n w {a, b}) +
+      4 * (y c * FourRanks.Three.left n w {a, b, c}) +
+    3 * ∑ u ∈ Finset.range n \ {a, b, c}, y u * FourRanks.Three.left n w {a, b, c, u}
+def FourRanks.Three.mass.{u_1} : {R : Type u_1} → [CommSemiring R] → ℕ → (ℕ → R) → ℕ → ℕ → ℕ → R :=
+fun {R} [CommSemiring R] n y a b c =>
+  ∑ u ∈ Finset.range n, y u + (((if a = n then y n else 0) + if b = n then y n else 0) + if c = n then y n else 0)
+def FourRanks.Three.Word : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun n a b c => (a < n + 2 ∧ b < n + 2 ∧ c < n + 2) ∧ (a < n → a ≠ b ∧ a ≠ c) ∧ (b < n → b ≠ c)
+def FourRanks.Three.off : Bool → ℕ → ℕ :=
+fun extremal i => if extremal = true ∧ i = 0 then 0 else 1
+def FourRanks.bonus : {A : Type} → (A → ℕ) → A → A → A → ℕ :=
+fun {A} r a b c => max (r a * r b) (max (r a * r c) (r b * r c))
+structure FourRanks.Three.Certified (H : FourRanks.Three.Hull) (extremal : Bool) : Prop
+number of parameters: 2
+fields:
+  FourRanks.Three.Certified.rival_pos : ∀ i < H.size, 0 < ∑ u ∈ Finset.range H.names, H.rival i u
+  FourRanks.Three.Certified.win_pos : ∀ i < H.size, 0 < ∑ u ∈ Finset.range H.names, H.win i i u
+  FourRanks.Three.Certified.blank : ∀ (i : ℕ), H.rival i (H.names + 1) = 0
+  FourRanks.Three.Certified.inside : ∀ (j k u : ℕ), H.names ≤ u → H.win j k u = 0
+  FourRanks.Three.Certified.tests : ∀ (a b c : ℕ),
+      FourRanks.Three.Word H.names a b c →
+        ∀ (i j k : ℕ),
+          i ≤ j →
+            j ≤ k →
+              k < H.size →
+                let L := fun x y z => FourRanks.Three.cost H.names (H.rival x) (H.win y z) a b c;
+                let M := fun x y z =>
+                  FourRanks.Three.mass H.names (H.rival x) a b c * ∑ u ∈ Finset.range H.names, H.win y z u;
+                7 * (L i j k + L j i k + L k i j) + FourRanks.bonus (FourRanks.Three.off extremal) i j k ≤
+                  24 * (M i j k + M j i k + M k i j)
+constructor:
+  FourRanks.Three.Certified.mk {H : FourRanks.Three.Hull} {extremal : Bool}
+    (rival_pos : ∀ i < H.size, 0 < ∑ u ∈ Finset.range H.names, H.rival i u)
+    (win_pos : ∀ i < H.size, 0 < ∑ u ∈ Finset.range H.names, H.win i i u)
+    (blank : ∀ (i : ℕ), H.rival i (H.names + 1) = 0) (inside : ∀ (j k u : ℕ), H.names ≤ u → H.win j k u = 0)
+    (tests :
+      ∀ (a b c : ℕ),
+        FourRanks.Three.Word H.names a b c →
+          ∀ (i j k : ℕ),
+            i ≤ j →
+              j ≤ k →
+                k < H.size →
+                  let L := fun x y z => FourRanks.Three.cost H.names (H.rival x) (H.win y z) a b c;
+                  let M := fun x y z =>
+                    FourRanks.Three.mass H.names (H.rival x) a b c * ∑ u ∈ Finset.range H.names, H.win y z u;
+                  7 * (L i j k + L j i k + L k i j) + FourRanks.bonus (FourRanks.Three.off extremal) i j k ≤
+                    24 * (M i j k + M j i k + M k i j)) :
+    FourRanks.Three.Certified H extremal
+def FourRanks.FourVoters.four : {α : Type} → α → α → α → α → Fin 4 → α :=
+fun {α} x y z t i =>
+  match ↑i with
+  | 0 => x
+  | 1 => y
+  | 2 => z
+  | x => t
+def FourRanks.FourVoters.gain : (Fin 4 → Fin 4) → (Fin 4 → ℕ) → Fin 4 → ℕ :=
+fun o w a =>
+  if a = o 0 then 6 * (w (o 1) + w (o 2) + w (o 3))
+  else if a = o 1 then 3 * (w (o 2) + w (o 3)) else if a = o 2 then 2 * w (o 3) else 0
+def FourRanks.FourVoters.miss : (Fin 4 → Fin 4) → (Fin 4 → ℕ) → ℕ :=
+fun o w => 2 * (w (o 2) + w (o 3))
+def FourRanks.FourVoters.total : (Fin 4 → ℕ) → ℕ :=
+fun w => w 0 + w 1 + w 2 + w 3
+def FourRanks.FourVoters.Fits : (Fin 4 → Fin 4) → (Fin 4 → Fin 4) → (Fin 4 → Fin 4) → (Fin 4 → ℕ) → Prop :=
+fun o₁ o₂ o₃ w =>
+  (∀ (a : Fin 4),
+      11 *
+          (FourRanks.FourVoters.gain id w a + FourRanks.FourVoters.gain o₁ w a + FourRanks.FourVoters.gain o₂ w a +
+            FourRanks.FourVoters.gain o₃ w a) ≤
+        72 * FourRanks.FourVoters.total w) ∧
+    11 *
+          (FourRanks.FourVoters.miss id w + FourRanks.FourVoters.miss o₁ w + FourRanks.FourVoters.miss o₂ w +
+            FourRanks.FourVoters.miss o₃ w) ≤
+        72 * FourRanks.FourVoters.total w ∧
+      0 < FourRanks.FourVoters.total w
+def FourRanks.trials : ℕ → List (Fin 6 → ℕ) :=
+fun n =>
+  List.flatMap
+    (fun x =>
+      List.flatMap
+        (fun y =>
+          List.flatMap
+            (fun s =>
+              List.map
+                (fun t =>
+                  have i := 4326 * n / 10000 + x - 1;
+                  have l := 3726 * n / 10000 + y - 1;
+                  FourRanks.Core.vec6 (i - s) l (n - i - l - t) s 0 t)
+                (List.range 3))
+            (List.range 2))
+        (List.range 4))
+    (List.range 4)
+def FourRanks.Usable : ℕ → (Fin 6 → ℕ) → Prop :=
+fun n c => FourRanks.voters3 c = n ∧ (∀ (a : Fin 3), 0 ≤ FourRanks.rival c a) ∧ 0 < FourRanks.scale3 c
+def FourRanks.Close : ℕ → (Fin 6 → ℕ) → Prop :=
+fun n c =>
+  ↑n ^ 2 * (27830159364469010 * FourRanks.scale3 c - 10 ^ 17 * FourRanks.cost3 c) ≤ 10 ^ 17 * FourRanks.scale3 c
+def FourRanks.Closer : ℕ → (Fin 6 → ℕ) → Prop :=
+fun n c =>
+  27821 * FourRanks.scale3 c < 100000 * FourRanks.cost3 c ∧
+    10000 * (↑n * (27830159364469010 * FourRanks.scale3 c - 10 ^ 17 * FourRanks.cost3 c)) <
+      43 * (10 ^ 17 * FourRanks.scale3 c)
+def FourRanks.Three.firsts : (Fin 12 → ℤ) → Fin 3 → ℤ :=
+fun c => ![c 0 + c 3 + c 6 + c 7, c 1 + c 4 + c 8 + c 9, c 2 + c 5 + c 10 + c 11]
+def FourRanks.Three.tilt : (Fin 12 → ℤ) → Fin 3 → ℤ :=
+fun c =>
+  ![3 * c 3 - 3 * (c 6 + c 7) - 15 * (c 8 + c 10), 3 * c 4 - 3 * (c 8 + c 9) - 15 * (c 6 + c 11),
+    3 * c 5 - 3 * (c 10 + c 11) - 15 * (c 7 + c 9)]
+def FourRanks.Three.center3 : (Fin 3 → ℤ) → Fin 3 → ℤ :=
+fun x i => 3 * x i - (x 0 + x 1 + x 2)
+def FourRanks.Three.extra : (Fin 12 → ℤ) → ℤ :=
+fun c => 12 * (c 3 + c 4 + c 5) + 18 * (c 6 + c 7 + c 8 + c 9 + c 10 + c 11)
+def FourRanks.Three.cost9 : (Fin 12 → ℤ) → ℤ :=
+fun c =>
+  (216 * FourRanks.Three.center3 (FourRanks.Three.firsts c) 0 -
+              5 * FourRanks.Three.center3 (FourRanks.Three.tilt c) 0) ^
+            2 +
+          (216 * FourRanks.Three.center3 (FourRanks.Three.firsts c) 1 -
+              5 * FourRanks.Three.center3 (FourRanks.Three.tilt c) 1) ^
+            2 +
+        (216 * FourRanks.Three.center3 (FourRanks.Three.firsts c) 2 -
+            5 * FourRanks.Three.center3 (FourRanks.Three.tilt c) 2) ^
+          2 -
+      (FourRanks.Three.center3 (FourRanks.Three.tilt c) 0 ^ 2 + FourRanks.Three.center3 (FourRanks.Three.tilt c) 1 ^ 2 +
+        FourRanks.Three.center3 (FourRanks.Three.tilt c) 2 ^ 2) +
+    315 * FourRanks.Three.extra c ^ 2
+def FourRanks.Three.boxed : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Fin 12 → ℤ :=
+fun a₀ a₁ a₂ y₀ y₁ y₂ z₀ z₁ z₂ z₃ z₄ z₅ =>
+  ![↑a₀ - ↑y₀ - ↑z₀ - ↑z₁, ↑a₁ - ↑y₁ - ↑z₂ - ↑z₃, ↑a₂ - ↑y₂ - ↑z₄ - ↑z₅, ↑y₀, ↑y₁, ↑y₂, ↑z₀, ↑z₁, ↑z₂, ↑z₃, ↑z₄, ↑z₅]
+def FourRanks.Three.third : Fin 12 → Fin 12 :=
+fun w => ![0, 1, 2, 0, 1, 2, 2, 1, 2, 0, 1, 0] w
+def FourRanks.Three.One : (Fin 12 → ℤ) → Prop :=
+fun e => ∃ k, ↑k < 3 ∧ ∀ (w : Fin 12), e w = if w = k then 1 else 0
+def FourRanks.Three.Two : (Fin 12 → ℤ) → Prop :=
+fun e => ∃ k, 6 ≤ ↑k ∧ ∀ (w : Fin 12), e w = (if w = k then 1 else 0) + if w = FourRanks.Three.third k then 1 else 0
+def FourRanks.Three.Settled : (Fin 12 → ℤ) → ℕ → Prop :=
+fun e s =>
+  (s = 1 → FourRanks.Three.cost9 e ≤ 9 * 31104 → FourRanks.Three.One e) ∧
+    (s = 2 → FourRanks.Three.cost9 e ≤ 9 * 26028 → FourRanks.Three.Two e)
+def FourRanks.Table.gain : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun M D f₀ f₁ f₂ u v w =>
+  have ab := 2 * f₀ + w;
+  have ac := 2 * f₀ + v;
+  have ba := 2 * f₁ + f₂ - w;
+  have bc := 2 * f₁ + u;
+  have ca := 2 * f₂ + f₁ - v;
+  have cb := 2 * f₂ + f₀ - u;
+  D * (ab * bc * ca + ac * ba * cb) -
+    M * (bc * ca + ba * cb - bc * cb + (ac * cb + ab * ca - ac * ca) + (ab * bc + ac * ba - ab * ba))
+def FourRanks.Table.slopeU : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun M D f₀ f₁ f₂ u v w =>
+  D * ((2 * f₀ + w) * (2 * f₂ + f₁ - v) - (2 * f₀ + v) * (2 * f₁ + f₂ - w)) - M * (2 * (u - v + w) - f₀ + f₁ - f₂)
+def FourRanks.Table.slopeV : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun M D f₀ f₁ f₂ u v w =>
+  D * ((2 * f₁ + f₂ - w) * (2 * f₂ + f₀ - u) - (2 * f₀ + w) * (2 * f₁ + u)) + M * (2 * (u - v + w) - f₀ + f₁ - f₂)
+def FourRanks.Table.slopeW : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun M D f₀ f₁ f₂ u v w =>
+  D * ((2 * f₁ + u) * (2 * f₂ + f₁ - v) - (2 * f₀ + v) * (2 * f₂ + f₀ - u)) - M * (2 * (u - v + w) - f₀ + f₁ - f₂)
+def FourRanks.Table.peak : ℤ → ℤ → ℤ :=
+fun a e => if a ≤ 0 then 0 else a * a / e
+def FourRanks.Table.search : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → ℕ → ℤ → ℤ → ℤ → Bool → Bool → Bool → Bool :=
+fun M D f₀ f₁ f₂ d e f x x_1 x_2 x_3 x_4 x_5 x_6 =>
+  Nat.brecOn (motive := fun x => ℤ → ℤ → ℤ → Bool → Bool → Bool → Bool) x (FourRanks.Table.search._f M D f₀ f₁ f₂ d e f)
+    x_1 x_2 x_3 x_4 x_5 x_6
+def FourRanks.Table.start : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Bool :=
+fun n N D f₀ f₁ f₂ =>
+  have M := 2 * n * N;
+  have p := max 0 (2 * M - D * (2 * n - f₂));
+  have q := max 0 (D * (2 * n - f₁) - 2 * M);
+  have r := max 0 (2 * M - D * (2 * n - f₀));
+  have d := 2 * M - p - q;
+  have e := 2 * M - p - r;
+  have f := 2 * M - q - r;
+  decide (0 < d ∧ 0 < e ∧ 0 < f) && FourRanks.Table.search M D f₀ f₁ f₂ d e f 100 0 0 0 true true true
+def FourRanks.Table.covers : ℕ → ℕ → ℕ → Bool :=
+fun n N D =>
+  (List.range (n / 2 + 1)).all fun j =>
+    (List.range (j + 1)).all fun k => decide (n < 2 * j + k) || FourRanks.Table.start ↑n ↑N ↑D ↑(n - j - k) ↑j ↑k
+def FourRanks.Table.Row.Good : FourRanks.Table.Row → Prop :=
+fun r =>
+  0 < r.voters ∧
+    0 < r.den ∧
+      r.den ≤ 4 * r.num ∧
+        FourRanks.Usable r.voters r.counts ∧
+          ↑r.den * FourRanks.cost3 r.counts = ↑r.num * FourRanks.scale3 r.counts ∧
+            FourRanks.Table.covers r.voters r.num r.den = true

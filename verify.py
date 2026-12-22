@@ -13,12 +13,28 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.dont_write_bytecode = True
+from checks import place_data, table_data
 from checks.export_hulls import lines, write
 
 ROOT = Path(__file__).resolve().parent
 LEAN = ROOT / "lean"
 DATA = ROOT / "checks" / "three.json"
 PIN = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Theorems proved by evaluating a finite test in Lean's kernel, by group. The
+# proof of each statement in Paper.lean may use these and no other large test.
+COMPUTATIONS = {
+    "hulls": [f"Three.hull{k}_ok" for k in range(1, 10)],
+    "fourVoters": ["FourVoters.sorted_check"],
+    "rounding": ["close_check"],
+    "gap": ["closer_check"],
+    "box": ["Three.box_check"],
+    "rows": [f"Table.good{k}" for k in range(1, 7)],
+}
+# Files with kernel evaluations. The second line has tables of a few cases only.
+EVALUATED = {f"PlaceData{k}" for k in range(1, 10)} | {f"TableRows{k}" for k in range(1, 7)} | {
+    "FourVoterCheck", "SmallCheck", "WholeCount",
+    "Examples", "PlaceSpots", "SmallRounding", "Table", "ThreeEqual", "ThreeNear", "WholeNear", "WholeShape", "WholeThree"}
 
 
 def require(ok, message):
@@ -62,7 +78,7 @@ def inventory():
     if manifest.exists():
         libs = json.loads(manifest.read_text())["packages"]
         require([p["rev"] for p in libs if p["name"] == "mathlib"] == [PIN], "mathlib resolution")
-    reports(deps(), statements())
+    reports(deps(), computations(), statements())
     damaged_reports()
     print("Complete source inventory and saved report tests passed.")
 
@@ -71,11 +87,27 @@ def deps():
     return (ROOT / "records/dependencies.txt").read_text()
 
 
+def computations():
+    return (ROOT / "records/computations.txt").read_text()
+
+
 def statements():
     return (ROOT / "records/statements.txt").read_text()
 
 
-def reports(dep, stmt):
+def paper():
+    """The statements of the paper, in order."""
+    return re.findall(r"^#print axioms (\S+)$", (LEAN / "Paper.lean").read_text(), re.M)
+
+
+def same_type(stmt, name, signature):
+    ty = stmt.split(name + " :", 1)
+    require(len(ty) == 2, "missing " + name)
+    ty = ty[1].split("\nFourRanks.", 1)[0].replace("FourRanks.Paper.", "")
+    require(ty.split() == signature.split(), "type of " + name)
+
+
+def reports(dep, comp, stmt):
     names = {
         "FourRanks.localize_full",
         "FourRanks.localize_four",
@@ -100,42 +132,62 @@ def reports(dep, stmt):
     rows = re.findall(r"^checked [1-9]\d* project declarations for (\S+), axioms "
                       r"\[propext, Classical.choice, Quot.sound\]$", dep, re.M)
     require(len(rows) == len(names) == len(dep.splitlines()) and set(rows) == names, "dependency rows")
-    roots = re.findall(r"^(FourRanks\.\S+)\s", stmt, re.M)
+    rows = re.findall(r"^FourRanks\.Paper\.(\S+) uses [1-9]\d* project declarations, standard axioms, "
+                      r"computations \[([^]]*)\]$", comp, re.M)
+    require(len(rows) == len(comp.splitlines()) and [name for name, _ in rows] == paper(), "computation rows")
+    require({x for _, used in rows for x in used.split(", ") if x} == set(COMPUTATIONS), "computation groups")
+    # A line that starts with a name is a statement, unless it is the body of a definition.
+    roots = re.findall(r"(?<!:=\n)^(FourRanks\.\S+)\s", stmt, re.M)
+    names |= {"FourRanks.Paper." + x for x in paper()}
+    names |= {"FourRanks." + x for group in COMPUTATIONS.values() for x in group}
     require(Counter(roots) == Counter(names), "root statements")
-    signature = """FourRanks.Core.Insert.uniform_thresholds :
+    same_type(stmt, "FourRanks.Core.Insert.uniform_thresholds", """
       ∃ w, FourRanks.Core.Sharp w ∧ (∀ (y : ℝ), 0 < y → FourRanks.Core.g y = 0 → y = w) ∧
       ∀ (exactSum : Bool), ¬FourRanks.Core.Insert.Electorates 5 (FourRanks.Core.Insert.Prefix 3) exactSum w ∧
       ∀ (b : ℝ), ((∀ (m : ℕ), 2 ≤ m → FourRanks.Core.Insert.Electorates m Function.Injective exactSum b) ↔ w ≤ b) ∧
       ∀ (s : ℕ), 4 ≤ s → ((∀ (m : ℕ), 2 ≤ m → FourRanks.Core.Insert.Electorates m
-      (FourRanks.Core.Insert.Prefix s) exactSum b) ↔ w ≤ b)"""
-    ty = stmt.split("FourRanks.Core.Insert.uniform_thresholds :", 1)
-    require(len(ty) == 2, "missing threshold")
-    first = ty[1].split("\nFourRanks.", 1)[0]
-    require(first.split() == signature.split(" :", 1)[1].split(), "uniform threshold type")
+      (FourRanks.Core.Insert.Prefix s) exactSum b) ↔ w ≤ b)""")
+    same_type(stmt, "FourRanks.Paper.thm_sharp", """
+      (0 < γ ∧ 5 * γ ^ 5 + 42 * γ ^ 4 + 5348 * γ ^ 3 + 93960 * γ ^ 2 - 1728 * γ - 6912 = 0 ∧
+      (∀ (y : ℝ), 0 < y → 5 * y ^ 5 + 42 * y ^ 4 + 5348 * y ^ 3 + 93960 * y ^ 2 - 1728 * y - 6912 = 0 → y = γ) ∧
+      0.27830159364469009 ≤ γ ∧ γ ≤ 0.27830159364469010) ∧
+      (sSup {x | ∃ n m, 0 < n ∧ 2 ≤ m ∧ R n m = x} = γ ∧ C 4 = γ ∧ C 3 = 2 / 7 ∧ γ < 2 / 7) ∧
+      (∀ (n m : ℕ), 0 < n → 3 ≤ m → R n m = R n 3 ∧ 0 ≤ γ - R n 3 ∧ γ - R n 3 ≤ 1 / ↑n ^ 2) ∧
+      ∀ (n m : ℕ), 35 ≤ n → 3 ≤ m → Rs 4 n m = R n m ∧ R n m = R n 3""")
+    same_type(stmt, "FourRanks.Paper.thm_short", """
+      C 1 = 1 / 2 ∧ C 2 = 1 / 3 ∧ C 3 = 2 / 7 ∧ (∀ (s : ℕ), 4 ≤ s → C s = γ) ∧ Rs 3 3 5 = 2 / 7""")
     for key in ("admissible", "lottery", "entry", "regret", "Core.Sharp", "Core.g",
                 "Core.Insert.Electorates", "Core.Insert.Bounds", "Core.Insert.Prefix",
                 "Core.Insert.Program.score", "Core.Insert.Program.constraint",
-                "Core.Insert.Program.objective", "Core.Insert.Program.Optimal", "Cells.verify"):
-        require(re.search(r"^(def|structure) FourRanks\." + re.escape(key) + r"\b", stmt, re.M),
+                "Core.Insert.Program.objective", "Core.Insert.Program.Optimal", "Cells.verify",
+                "loss", "worst", "exactLoss", "Paper.γ", "Paper.R", "Paper.Rs", "Paper.C", "Paper.Close",
+                "Three.Kind", "Three.ShapeOne", "Three.ShapeTwo", "Three.Certified", "Three.Settled",
+                "FourVoters.Fits", "Close", "Closer", "Table.Row.Good"):
+        require(re.search(r"^(@\[reducible\] )?(def|structure) FourRanks\." + re.escape(key) + r"\b", stmt, re.M),
                 "missing definition " + key)
 
 
 def damaged_reports():
-    d, t = deps(), statements()
-    for label, changed_d, changed_t in [
-        ("lost root", "\n".join(d.splitlines()[1:]), t),
-        ("additional axiom", d.replace("Quot.sound", "Quot.sound, sorryAx"), t),
-        ("missing independent lower bound", d, t.replace("Insert.Gap.value ", "Insert.Gap.lost ")),
-        ("extra hypothesis", d, t.replace("uniform_thresholds :", "uniform_thresholds (h : False) :")),
-        ("fifth position", d, t.replace("4 ≤ s →", "5 ≤ s →")),
-        ("omitted small fields", d, t.replace("2 ≤ m →", "3 ≤ m →")),
-        ("weaker separation", d, t.replace("Electorates 5", "Electorates 6")),
-        ("missing program objective", d, t.replace("def FourRanks.Core.Insert.Program.objective",
-                                                 "def FourRanks.Core.Insert.Program.lost")),
+    d, c, t = deps(), computations(), statements()
+    for label, changed in [
+        ("lost root", ("\n".join(d.splitlines()[1:]), c, t)),
+        ("additional axiom", (d.replace("Quot.sound", "Quot.sound, sorryAx"), c, t)),
+        ("missing independent lower bound", (d, c, t.replace("Insert.Gap.value ", "Insert.Gap.lost "))),
+        ("extra hypothesis", (d, c, t.replace("uniform_thresholds :", "uniform_thresholds (h : False) :"))),
+        ("fifth position", (d, c, t.replace("4 ≤ s →", "5 ≤ s →"))),
+        ("omitted small fields", (d, c, t.replace("2 ≤ m →", "3 ≤ m →"))),
+        ("weaker separation", (d, c, t.replace("Electorates 5", "Electorates 6"))),
+        ("missing program objective", (d, c, t.replace("def FourRanks.Core.Insert.Program.objective",
+                                                       "def FourRanks.Core.Insert.Program.lost"))),
+        ("lost paper statement", (d, "\n".join(c.splitlines()[1:]), t)),
+        ("unknown computation", (d, c.replace("[hulls]", "[hulls, other]"), t)),
+        ("weaker three-place bound", (d, c, t.replace("FourRanks.Paper.C 3 = 2 / 7", "FourRanks.Paper.C 3 ≤ 2 / 7"))),
+        ("later start for four ranks", (d, c, t.replace("35 ≤ n", "36 ≤ n"))),
+        ("missing test", (d, c, t.replace("FourRanks.Three.Certified (H", "FourRanks.Three.Lost (H"))),
     ]:
-        require((d, t) != (changed_d, changed_t), "inactive damage test " + label)
+        require((d, c, t) != changed, "inactive damage test " + label)
         try:
-            reports(changed_d, changed_t)
+            reports(*changed)
         except RuntimeError as e:
             print("Rejected", label, "-", e)
         else:
@@ -179,6 +231,10 @@ def archived(tmp):
     table = subprocess.check_output([str(exe)])
     require(table == (ROOT / "results/additive.csv").read_bytes(), "voter table changed")
     print("98 integer profiles reproduced byte for byte.")
+    data = [*place_data.files(), *table_data.files()]
+    for path, text in data:
+        require(path.read_text() == text, "Lean data changed: " + path.name)
+    print(f"{len(data)} Lean data files reproduced byte for byte.")
 
 
 def audit(log):
@@ -187,16 +243,19 @@ def audit(log):
             "module inventory mismatch")
     require(re.findall(r"^Checking (\S+)$", log, re.M) == files, "build order mismatch")
     before, report = log.split("Checking CheckProofs.lean\n")
-    dep, stmt = report.split("Checking PaperTypes.lean\n")
-    reports(dep, stmt)
+    dep, report = report.split("Checking CheckPaper.lean\n")
+    comp, stmt = report.split("Checking PaperTypes.lean\n")
+    reports(dep, comp, stmt)
     require(dep.split() == deps().split(), "dependency report changed")
+    require(comp.split() == computations().split(), "computation report changed")
     require(stmt.split() == statements().split(), "statement or definition changed")
-    print("Matched the 18 dependency roots, types and displayed definitions.")
+    print(f"Matched 18 dependency roots, {len(paper())} statements of the paper, types and displayed definitions.")
     expected = []
     for file in files:
         src = (LEAN / file).read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|opaque)\b", src),
                 f"review unsupported declaration in {file}")
+        require("decide +kernel" not in src or Path(file).stem in EVALUATED, f"review kernel evaluation in {file}")
         expected += re.findall(r"^#print axioms (\S+)$", src, re.M)
     actual = []
     for line in re.sub(r"\n[ \t]+", " ", before).splitlines():
