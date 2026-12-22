@@ -1,0 +1,30 @@
+checked 53 project declarations for FourRanks.localize_full, axioms [propext, Classical.choice, Quot.sound]
+checked 117 project declarations for FourRanks.localize_four, axioms [propext, Classical.choice, Quot.sound]
+checked 49 project declarations for FourRanks.Core.Insert.three_pairs, axioms [propext, Classical.choice, Quot.sound]
+checked 158 project declarations for FourRanks.Core.Insert.prepare, axioms [propext, Classical.choice, Quot.sound]
+checked 121 project declarations for FourRanks.Core.Insert.Ready.insertion, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 281 project declarations for FourRanks.Core.Insert.insertion_lemma, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 377 project declarations for FourRanks.Core.Insert.answer, axioms [propext, Classical.choice, Quot.sound]
+checked 415 project declarations for FourRanks.Core.Insert.guarantee, axioms [propext, Classical.choice, Quot.sound]
+checked 53 project declarations for FourRanks.Core.Insert.same_counts, axioms [propext, Classical.choice, Quot.sound]
+checked 208 project declarations for FourRanks.Core.three_names, axioms [propext, Classical.choice, Quot.sound]
+checked 543 project declarations for FourRanks.Core.Insert.sharp_formats, axioms [propext, Classical.choice, Quot.sound]
+checked 47 project declarations for FourRanks.Core.Insert.Gap.value, axioms [propext, Classical.choice, Quot.sound]
+checked 563 project declarations for FourRanks.Core.Insert.Gap.separation, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 573 project declarations for FourRanks.Core.Insert.sharp_electorates, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 577 project declarations for FourRanks.Core.Insert.uniform_thresholds, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 55 project declarations for FourRanks.Core.Insert.Program.optimum, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 446 project declarations for FourRanks.Core.Insert.Program.rule, axioms [propext, Classical.choice, Quot.sound]
+checked 59 project declarations for FourRanks.Cells.payoff, axioms [propext, Classical.choice, Quot.sound]

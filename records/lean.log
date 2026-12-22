@@ -1,0 +1,567 @@
+Using an external binary mirror. Verify its correspondence to 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Hull.lean
+'FourRanks.sum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.hull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sorted.lean
+'FourRanks.all_tests' depends on axioms: [propext]
+'FourRanks.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cells.lean
+'FourRanks.Cells.pos_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Cells.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Execute.lean
+'FourRanks.Cells.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Cells.from_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mixture.lean
+'FourRanks.Cells.total_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Cells.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Cells.form_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Cells.payoff_from_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ballots.lean
+'FourRanks.level_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.gain_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.gain_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Game.lean
+'FourRanks.finite_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Profile.lean
+'FourRanks.profile_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prices.lean
+'FourRanks.price_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Payoff.lean
+'FourRanks.Cells.payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Replay.lean
+Checking Single.lean
+'FourRanks.universal_of_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.single_ballot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Root.lean
+'FourRanks.Core.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.sharp_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.u_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Triangle.lean
+'FourRanks.Core.quartic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.v_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value.lean
+'FourRanks.Core.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.sharp_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Strategies.lean
+'FourRanks.Core.x_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.y_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orders.lean
+'FourRanks.Core.complete_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.ballot_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.lotteries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Saddle.lean
+'FourRanks.Core.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.equal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Whole.lean
+'FourRanks.round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.rounding_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.real_of_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.integer_ballots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OffTriangle.lean
+'FourRanks.Core.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeNames.lean
+'FourRanks.Core.permute_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.strict_orders' does not depend on any axioms
+'FourRanks.Core.upper_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.three_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstResponse.lean
+'FourRanks.scale_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.scale_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.cut_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ActiveMass.lean
+'FourRanks.active_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.normalized_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullTail.lean
+'FourRanks.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.tail_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.long_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullThree.lean
+'FourRanks.three_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.four_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.full_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KeptRanks.lean
+'FourRanks.height_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.left_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.left_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking KeepPayoff.lean
+'FourRanks.choose_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.kept_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.left_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullBallot.lean
+'FourRanks.row_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.exactly_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.localize_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrefixBound.lean
+'FourRanks.prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.extra_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.tail_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OmittedCases.lean
+'FourRanks.close_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.small_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.exclude_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailMass.lean
+'FourRanks.suffix_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.suffix_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.omitted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReportedRows.lean
+'FourRanks.reported_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Report.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Report.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Report.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourBallot.lean
+'FourRanks.prefix_and_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.localize_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertSigns.lean
+Checking InsertPrices.lean
+'FourRanks.Core.Insert.three_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.sorted_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertTriple.lean
+'FourRanks.Core.Insert.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertRanks.lean
+Checking InsertOut.lean
+'FourRanks.Core.Insert.Ready.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InsertInside.lean
+'FourRanks.Core.Insert.Ready.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Ready.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Ready.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Insertion.lean
+'FourRanks.Core.Insert.Ready.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Ready.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FourGuarantee.lean
+'FourRanks.Core.Insert.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FrontThree.lean
+'FourRanks.Core.Insert.Front.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.bounds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LongBallots.lean
+'FourRanks.Core.Insert.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.longer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtendedOrders.lean
+'FourRanks.Core.Insert.extend_front' depends on axioms: [propext, Quot.sound]
+'FourRanks.Core.Insert.extend_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFormats.lean
+'FourRanks.Core.Insert.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.sharp_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.sharp_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.sharp_formats' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThreeGap.lean
+'FourRanks.Core.Insert.Gap.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Gap.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Gap.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Voters.lean
+'FourRanks.Core.Insert.copies_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.voters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.sharp_electorates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseRows.lean
+'FourRanks.Core.Insert.Program.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Program.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProgramRule.lean
+'FourRanks.Core.Insert.Program.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Program.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRanks.Core.Insert.Program.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EarlyGaps.lean
+'FourRanks.Core.Insert.insertion_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Thresholds.lean
+'FourRanks.Core.Insert.uniform_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CheckProofs.lean
+checked 53 project declarations for FourRanks.localize_full, axioms [propext, Classical.choice, Quot.sound]
+checked 117 project declarations for FourRanks.localize_four, axioms [propext, Classical.choice, Quot.sound]
+checked 49 project declarations for FourRanks.Core.Insert.three_pairs, axioms [propext, Classical.choice, Quot.sound]
+checked 158 project declarations for FourRanks.Core.Insert.prepare, axioms [propext, Classical.choice, Quot.sound]
+checked 121 project declarations for FourRanks.Core.Insert.Ready.insertion, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 281 project declarations for FourRanks.Core.Insert.insertion_lemma, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 377 project declarations for FourRanks.Core.Insert.answer, axioms [propext, Classical.choice, Quot.sound]
+checked 415 project declarations for FourRanks.Core.Insert.guarantee, axioms [propext, Classical.choice, Quot.sound]
+checked 53 project declarations for FourRanks.Core.Insert.same_counts, axioms [propext, Classical.choice, Quot.sound]
+checked 208 project declarations for FourRanks.Core.three_names, axioms [propext, Classical.choice, Quot.sound]
+checked 543 project declarations for FourRanks.Core.Insert.sharp_formats, axioms [propext, Classical.choice, Quot.sound]
+checked 47 project declarations for FourRanks.Core.Insert.Gap.value, axioms [propext, Classical.choice, Quot.sound]
+checked 563 project declarations for FourRanks.Core.Insert.Gap.separation, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 573 project declarations for FourRanks.Core.Insert.sharp_electorates, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 577 project declarations for FourRanks.Core.Insert.uniform_thresholds, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 55 project declarations for FourRanks.Core.Insert.Program.optimum, axioms [propext,
+ Classical.choice,
+ Quot.sound]
+checked 446 project declarations for FourRanks.Core.Insert.Program.rule, axioms [propext, Classical.choice, Quot.sound]
+checked 59 project declarations for FourRanks.Cells.payoff, axioms [propext, Classical.choice, Quot.sound]
+Checking PaperTypes.lean
+FourRanks.localize_full {A : Type} [Fintype A] [DecidableEq A] {r : A → ℕ} {q : A → ℝ} {t : ℝ}
+  (hr : Function.Injective r) (hq : FourRanks.lottery q) (ht : 0 < t) (hp : FourRanks.lottery (FourRanks.cut q t))
+  (hh : 18 / 65 ≤ FourRanks.form (FourRanks.entry r) q (FourRanks.cut q t)) :
+  (FourRanks.active q t).card = 3 ∧
+    ∀ (i : A),
+      (i ∈ FourRanks.active q t →
+          11 / 50 < q i / ∑ j ∈ FourRanks.active q t, q j ∧ q i / ∑ j ∈ FourRanks.active q t, q j < 11 / 25) ∧
+        (i ∉ FourRanks.active q t → q i / ∑ j ∈ FourRanks.active q t, q j ≤ 3 / 34)
+FourRanks.localize_four {A : Type} [Fintype A] [DecidableEq A] {r : A → ℕ} {D : Finset A} {q : A → ℝ} {t : ℝ}
+  (hr : FourRanks.Report r D) (hq : FourRanks.lottery q) (ht : 0 < t) (hp : FourRanks.lottery (FourRanks.cut q t))
+  (hh : 27821 / 100000 ≤ FourRanks.form (FourRanks.entry r) q (FourRanks.cut q t)) :
+  (FourRanks.active q t).card = 3 ∧
+    ∀ (i : A),
+      (i ∈ FourRanks.active q t →
+          11 / 50 < q i / ∑ j ∈ FourRanks.active q t, q j ∧ q i / ∑ j ∈ FourRanks.active q t, q j < 11 / 25) ∧
+        (i ∉ FourRanks.active q t → q i / ∑ j ∈ FourRanks.active q t, q j ≤ 3 / 34)
+FourRanks.Core.Insert.three_pairs {a b c : ℝ} (t : FourRanks.Core.Triangle a b c) :
+  FourRanks.Core.Insert.Pair a c b (FourRanks.Core.x₃ a c) (FourRanks.Core.x₂ a b) (FourRanks.Core.Z a b) 1 ∧
+    FourRanks.Core.Insert.Pair b c a (FourRanks.Core.x₃ a c) (FourRanks.Core.x₁ a b c) (FourRanks.Core.Z a b) 1 ∧
+      FourRanks.Core.Insert.Pair c b a (FourRanks.Core.x₂ a b) (FourRanks.Core.x₁ a b c) (FourRanks.Core.Z a b) 1
+FourRanks.Core.Insert.prepare {A : Type} [DecidableEq A] {S : Finset A} [Fintype A] {q : A → ℝ} {g : ℝ} (h : S.card = 3)
+  (hw : FourRanks.Core.Sharp g) (n : ∀ (x : A), 0 ≤ q x) (m : ∑ x ∈ S, q x = 1)
+  (a : ∀ x ∈ S, 11 / 50 ≤ q x ∧ q x ≤ 11 / 25) (b : ∀ x ∉ S, q x ≤ 3 / 34) : ∃ p, FourRanks.Core.Insert.Ready S q p g
+FourRanks.Core.Insert.Ready.insertion {A : Type} [Fintype A] [DecidableEq A] {S : Finset A} {i j k : A} {r : A → ℕ}
+  {q p : A → ℝ} {g : ℝ} (s : FourRanks.Core.Insert.Ready S q p g) (l : FourRanks.Core.Insert.List3 S i j k)
+  (hr : FourRanks.Core.Insert.Late r) (hg : FourRanks.Core.Sharp g)
+  (a : FourRanks.Core.Insert.pos r i ≤ FourRanks.Core.Insert.pos r j)
+  (b : FourRanks.Core.Insert.pos r j ≤ FourRanks.Core.Insert.pos r k) :
+  FourRanks.form (FourRanks.entry r) q p ≤
+    FourRanks.Core.Insert.limit (FourRanks.Core.Insert.pos r i) (FourRanks.Core.Insert.pos r j)
+        (FourRanks.Core.Insert.pos r k) g *
+      ∑ i, q i
+FourRanks.Core.Insert.insertion_lemma {A : Type} [Fintype A] [DecidableEq A] {q : A → ℝ} {g t : ℝ}
+  (hg : FourRanks.Core.Sharp g) (hq : FourRanks.lottery q) (ht : 0 < t) (hp : FourRanks.lottery (FourRanks.cut q t))
+  (h : FourRanks.Core.Insert.Localized q t) :
+  ∃ p,
+    FourRanks.lottery p ∧
+      (∀ x ∉ FourRanks.active q t, p x = 0) ∧
+        (∀ (r : A → ℕ), FourRanks.Core.Insert.Late r → FourRanks.form (FourRanks.entry r) q p ≤ g) ∧
+          FourRanks.Core.Insert.Early (FourRanks.active q t) q p
+FourRanks.Core.Insert.answer {A : Type} [Fintype A] [DecidableEq A] {q : A → ℝ} {g : ℝ} (hg : FourRanks.Core.Sharp g)
+  (hq : FourRanks.lottery q) :
+  ∃ p,
+    FourRanks.lottery p ∧ ∀ (r : A → ℕ), FourRanks.Core.Insert.Permitted r → FourRanks.form (FourRanks.entry r) q p ≤ g
+FourRanks.Core.Insert.guarantee {A V : Type} [Fintype A] [DecidableEq A] {g : ℝ} (rank : V → A → ℕ) [Nonempty A]
+  [Fintype V] (hg : FourRanks.Core.Sharp g) (h : ∀ (i : V), FourRanks.Core.Insert.Permitted (rank i)) :
+  FourRanks.universal rank g ∧ FourRanks.finiteGuarantee rank g
+FourRanks.Core.Insert.same_counts {A : Type} [Fintype A] [DecidableEq A] {e : Fin 3 ↪ A} (b : ℝ) {rank : Fin 6 → A → ℕ}
+  (he : ∀ (i : Fin 6), FourRanks.Core.Insert.Front e (rank i) i) (exactSum : Bool) (k : Fin 6 → ℕ)
+  (hk : 0 < FourRanks.volume k) {p : A → ℝ} (hp : FourRanks.lottery p)
+  (h : FourRanks.Core.Insert.Bounds rank (FourRanks.shares k) p b exactSum) :
+  ∃ p',
+    FourRanks.lottery p' ∧
+      ∀ (a : Fin 3) (u : Fin 6 → Fin 3 → ℝ),
+        (∀ (i : Fin 6), FourRanks.admissible (FourRanks.Core.orders i) (u i)) →
+          FourRanks.regret (FourRanks.shares k) p' u a ≤ b
+FourRanks.Core.three_names :
+  ∃ w, FourRanks.Core.Sharp w ∧ ∀ (b : ℝ), 0 ≤ b → (FourRanks.finiteGuarantee FourRanks.Core.orders b ↔ w ≤ b)
+FourRanks.Core.Insert.sharp_formats :
+  ∃ w,
+    FourRanks.Core.Sharp w ∧
+      ∀ (m : ℕ),
+        3 ≤ m →
+          ∀ (exactSum : Bool) (b : ℝ),
+            (FourRanks.Core.Insert.Covers m Function.Injective exactSum b ↔ w ≤ b) ∧
+              ∀ (s : ℕ), 4 ≤ s → (FourRanks.Core.Insert.Covers m (FourRanks.Core.Insert.Prefix s) exactSum b ↔ w ≤ b)
+FourRanks.Core.Insert.Gap.value (exactSum : Bool) (b : ℝ) :
+  (∃ p,
+      FourRanks.lottery p ∧
+        FourRanks.Core.Insert.Bounds FourRanks.Core.Insert.Gap.ballot (FourRanks.shares FourRanks.Core.Insert.Gap.count)
+          p b exactSum) ↔
+    2 / 7 ≤ b
+FourRanks.Core.Insert.Gap.separation {w : ℝ} (hw : FourRanks.Core.Sharp w) (exactSum : Bool) :
+  FourRanks.Core.Insert.Covers 5 (FourRanks.Core.Insert.Prefix 4) exactSum w ∧
+    ¬FourRanks.Core.Insert.Covers 5 (FourRanks.Core.Insert.Prefix 3) exactSum w
+FourRanks.Core.Insert.sharp_electorates :
+  ∃ w,
+    FourRanks.Core.Sharp w ∧
+      ∀ (exactSum : Bool),
+        ¬FourRanks.Core.Insert.Electorates 5 (FourRanks.Core.Insert.Prefix 3) exactSum w ∧
+          ∀ (m : ℕ),
+            3 ≤ m →
+              ∀ (b : ℝ),
+                (FourRanks.Core.Insert.Electorates m Function.Injective exactSum b ↔ w ≤ b) ∧
+                  ∀ (s : ℕ),
+                    4 ≤ s → (FourRanks.Core.Insert.Electorates m (FourRanks.Core.Insert.Prefix s) exactSum b ↔ w ≤ b)
+FourRanks.Core.Insert.uniform_thresholds :
+  ∃ w,
+    FourRanks.Core.Sharp w ∧
+      (∀ (y : ℝ), 0 < y → FourRanks.Core.g y = 0 → y = w) ∧
+        ∀ (exactSum : Bool),
+          ¬FourRanks.Core.Insert.Electorates 5 (FourRanks.Core.Insert.Prefix 3) exactSum w ∧
+            ∀ (b : ℝ),
+              ((∀ (m : ℕ), 2 ≤ m → FourRanks.Core.Insert.Electorates m Function.Injective exactSum b) ↔ w ≤ b) ∧
+                ∀ (s : ℕ),
+                  4 ≤ s →
+                    ((∀ (m : ℕ),
+                        2 ≤ m → FourRanks.Core.Insert.Electorates m (FourRanks.Core.Insert.Prefix s) exactSum b) ↔
+                      w ≤ b)
+FourRanks.Core.Insert.Program.optimum {A V : Type} [Fintype A] [DecidableEq A] [Fintype V] (rank : V → A → ℕ)
+  (display : V → Finset A) (v : V → ℝ) [Nonempty A]
+  (d : ∀ (i : V), FourRanks.Core.Insert.Program.Listed (rank i) (display i)) (hv : FourRanks.lottery v) :
+  ∃ p z, FourRanks.Core.Insert.Program.Optimal rank display v p z
+FourRanks.Core.Insert.Program.rule {A V : Type} [Fintype A] [DecidableEq A] [Fintype V] (rank : V → A → ℕ)
+  (display : V → Finset A) (v : V → ℝ) [Nonempty A] {w : ℝ} (hw : FourRanks.Core.Sharp w)
+  (d : ∀ (i : V), FourRanks.Core.Insert.Program.Listed (rank i) (display i)) (hv : FourRanks.lottery v) {p : A → ℝ}
+  {z : ℝ} (h : FourRanks.Core.Insert.Program.Optimal rank display v p z) :
+  FourRanks.lottery p ∧
+    FourRanks.Core.Insert.Program.objective display v p z ≤ w ∧
+      (∀ (exactSum : Bool),
+          FourRanks.Core.Insert.Bounds rank v p (FourRanks.Core.Insert.Program.objective display v p z) exactSum) ∧
+        ∃ a u,
+          (∀ (i : V), FourRanks.admissible (rank i) (u i) ∧ ∑ x, u i x = 1) ∧
+            FourRanks.regret v p u a = FourRanks.Core.Insert.Program.objective display v p z
+FourRanks.Cells.payoff {a m n : ℕ} (E : FourRanks.Cells (Fin a) (Fin m) (Fin n)) (r : Fin a → ℕ) (rank : Fin m → ℕ)
+  (jmap : Fin n → Fin m) (h : E.verify r rank jmap = true) (t : Fin a → ℝ) (ht : ∀ (i : Fin a), 0 ≤ t i)
+  (hs : ∑ i, t i = 1) :
+  (FourRanks.form (fun i j => FourRanks.entry rank i (jmap j)) (fun i => E.rivals t i / ∑ u, E.rivals t u) fun j =>
+        E.wins t j / ∑ v, E.wins t v) +
+      (∑ i, t i * ↑(r i)) ^ 2 / (252 * ((∑ u, E.rivals t u) * ∑ v, E.wins t v)) ≤
+    2 / 7
+def FourRanks.Core.g : ℝ → ℝ :=
+fun w => 5 * w ^ 5 + 42 * w ^ 4 + 5348 * w ^ 3 + 93960 * w ^ 2 - 1728 * w - 6912
+structure FourRanks.Core.Sharp (w : ℝ) : Prop
+number of parameters: 1
+fields:
+  FourRanks.Core.Sharp.zero : FourRanks.Core.g w = 0
+  FourRanks.Core.Sharp.low : 27830159364469009 / 10 ^ 17 ≤ w
+  FourRanks.Core.Sharp.high : w ≤ 27830159364469010 / 10 ^ 17
+constructor:
+  FourRanks.Core.Sharp.mk {w : ℝ} (zero : FourRanks.Core.g w = 0) (low : 27830159364469009 / 10 ^ 17 ≤ w)
+    (high : w ≤ 27830159364469010 / 10 ^ 17) : FourRanks.Core.Sharp w
+def FourRanks.lottery : {A : Type} → [Fintype A] → (A → ℝ) → Prop :=
+fun {A} [Fintype A] p => (∀ (i : A), 0 ≤ p i) ∧ ∑ i, p i = 1
+def FourRanks.admissible : {A : Type} → [Fintype A] → (A → ℕ) → (A → ℝ) → Prop :=
+fun {A} [Fintype A] rank u => (∀ (i : A), 0 ≤ u i) ∧ ∑ i, u i ≤ 1 ∧ ∀ (i j : A), rank i < rank j → u j ≤ u i
+def FourRanks.entry : {A : Type} → [Fintype A] → [DecidableEq A] → (A → ℕ) → A → A → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] rank a j => if j ∈ FourRanks.top rank a then 0 else 1 / ↑(FourRanks.top rank a).card
+def FourRanks.top : {A : Type} → [Fintype A] → [DecidableEq A] → (A → ℕ) → A → Finset A :=
+fun {A} [Fintype A] [DecidableEq A] rank a => {j | j = a ∨ rank j < rank a}
+def FourRanks.regret : {A V : Type} → [Fintype A] → [Fintype V] → (V → ℝ) → (A → ℝ) → (V → A → ℝ) → A → ℝ :=
+fun {A V} [Fintype A] [Fintype V] v p u a => ∑ i, v i * FourRanks.gain p (u i) a
+def FourRanks.shares : {V : Type} → [Fintype V] → (V → ℕ) → V → ℝ :=
+fun {V} [Fintype V] k i => ↑(k i) / FourRanks.volume k
+def FourRanks.universal : {A V : Type} → [Fintype A] → [Fintype V] → (V → A → ℕ) → ℝ → Prop :=
+fun {A V} [Fintype A] [Fintype V] rank b =>
+  ∀ (v : V → ℝ),
+    FourRanks.lottery v →
+      ∃ p,
+        FourRanks.lottery p ∧
+          ∀ (a : A) (u : V → A → ℝ), (∀ (i : V), FourRanks.admissible (rank i) (u i)) → FourRanks.regret v p u a ≤ b
+def FourRanks.finiteGuarantee : {V A : Type} → [Fintype V] → [Fintype A] → (V → A → ℕ) → ℝ → Prop :=
+fun {V A} [Fintype V] [Fintype A] rank b =>
+  ∀ (k : V → ℕ),
+    0 < FourRanks.volume k →
+      ∃ p,
+        FourRanks.lottery p ∧
+          ∀ (a : A) (u : V → A → ℝ),
+            (∀ (i : V), FourRanks.admissible (rank i) (u i)) → FourRanks.regret (FourRanks.shares k) p u a ≤ b
+def FourRanks.response : {A V : Type} → [Fintype A] → [DecidableEq A] → (V → A → ℕ) → ℝ → Prop :=
+fun {A V} [Fintype A] [DecidableEq A] rank b =>
+  ∀ (q : A → ℝ),
+    FourRanks.lottery q → ∃ p, FourRanks.lottery p ∧ ∀ (i : V), FourRanks.form (FourRanks.entry (rank i)) q p ≤ b
+structure FourRanks.Report {A : Type} (r : A → ℕ) (D : Finset A) : Prop
+number of parameters: 3
+fields:
+  FourRanks.Report.count : D.card = 4
+  FourRanks.Report.unique : Set.InjOn r ↑D
+  FourRanks.Report.earlier : ∀ i ∈ D, ∀ j ∉ D, r i < r j
+  FourRanks.Report.tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j
+constructor:
+  FourRanks.Report.mk {A : Type} {r : A → ℕ} {D : Finset A} (count : D.card = 4) (unique : Set.InjOn r ↑D)
+    (earlier : ∀ i ∈ D, ∀ j ∉ D, r i < r j) (tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j) : FourRanks.Report r D
+def FourRanks.active : {A : Type} → [Fintype A] → (A → ℝ) → ℝ → Finset A :=
+fun {A} [Fintype A] q t => {i | 0 < FourRanks.cut q t i}
+def FourRanks.cut : {A : Type} → (A → ℝ) → ℝ → A → ℝ :=
+fun {A} q t i => max (t * q i - 3 / 25) 0
+def FourRanks.Core.Insert.Localized : {A : Type} → [Fintype A] → (A → ℝ) → ℝ → Prop :=
+fun {A} [Fintype A] q t =>
+  (FourRanks.active q t).card = 3 ∧
+    ∀ (i : A),
+      (i ∈ FourRanks.active q t →
+          11 / 50 < q i / ∑ j ∈ FourRanks.active q t, q j ∧ q i / ∑ j ∈ FourRanks.active q t, q j < 11 / 25) ∧
+        (i ∉ FourRanks.active q t → q i / ∑ j ∈ FourRanks.active q t, q j ≤ 3 / 34)
+def FourRanks.Core.Insert.Early : {A : Type} → [Fintype A] → [DecidableEq A] → Finset A → (A → ℝ) → (A → ℝ) → Prop :=
+fun {A} [Fintype A] [DecidableEq A] S q p =>
+  (∀ (r : A → ℕ),
+      Function.Injective r →
+        ∀ x ∉ S,
+          (FourRanks.Core.Insert.pos r x = 1 → FourRanks.form (FourRanks.entry r) q p ≤ 244 / 1000) ∧
+            (FourRanks.Core.Insert.pos r x = 2 → FourRanks.form (FourRanks.entry r) q p ≤ 267 / 1000)) ∧
+    ∀ (r : A → ℕ),
+      FourRanks.Core.Insert.Late r →
+        ∀ x ∉ S, FourRanks.Core.Insert.pos r x ≤ 2 → FourRanks.form (FourRanks.entry r) q p ≤ 274 / 1000
+def FourRanks.Core.Insert.limit : ℕ → ℕ → ℕ → ℝ → ℝ :=
+fun m n d g =>
+  if m = 1 ∧ n = 2 then g else if m = n ∨ n = d then 274 / 1000 else if m = 1 then 267 / 1000 else 244 / 1000
+def FourRanks.Core.Insert.Late : {A : Type} → [Fintype A] → [DecidableEq A] → (A → ℕ) → Prop :=
+fun {A} [Fintype A] [DecidableEq A] r =>
+  ∀ (i j : A), i ≠ j → FourRanks.Core.Insert.pos r i = FourRanks.Core.Insert.pos r j → 5 ≤ FourRanks.Core.Insert.pos r i
+structure FourRanks.Core.Insert.Front {A : Type} (e : Fin 3 ↪ A) (r : A → ℕ) (i : Fin 6) : Prop
+number of parameters: 4
+fields:
+  FourRanks.Core.Insert.Front.on : ∀ (j : Fin 3), r (e j) = FourRanks.Core.orders i j
+  FourRanks.Core.Insert.Front.off : ∀ (x : A), (∀ (j : Fin 3), e j ≠ x) → 3 < r x
+constructor:
+  FourRanks.Core.Insert.Front.mk {A : Type} {e : Fin 3 ↪ A} {r : A → ℕ} {i : Fin 6}
+    (on : ∀ (j : Fin 3), r (e j) = FourRanks.Core.orders i j) (off : ∀ (x : A), (∀ (j : Fin 3), e j ≠ x) → 3 < r x) :
+    FourRanks.Core.Insert.Front e r i
+def FourRanks.Core.Insert.Prefix : {A : Type} → [Fintype A] → ℕ → (A → ℕ) → Prop :=
+fun {A} [Fintype A] s r =>
+  ∃ S, S.card = min s (Fintype.card A) ∧ Set.InjOn r ↑S ∧ (∀ i ∈ S, ∀ j ∉ S, r i < r j) ∧ ∀ i ∉ S, ∀ j ∉ S, r i = r j
+def FourRanks.Core.Insert.Bounds : {A V : Type} →
+  [Fintype A] → [Fintype V] → (V → A → ℕ) → (V → ℝ) → (A → ℝ) → ℝ → Bool → Prop :=
+fun {A V} [Fintype A] [Fintype V] rank v p b exactSum =>
+  ∀ (a : A) (u : V → A → ℝ),
+    (∀ (i : V), FourRanks.admissible (rank i) (u i)) →
+      (exactSum = true → ∀ (i : V), ∑ x, u i x = 1) → FourRanks.regret v p u a ≤ b
+def FourRanks.Core.Insert.Covers : (m : ℕ) → ((Fin m → ℕ) → Prop) → Bool → ℝ → Prop :=
+fun m kind exactSum b =>
+  ∀ (V : Type) [inst : Fintype V] (rank : V → Fin m → ℕ),
+    (∀ (i : V), kind (rank i)) →
+      ∀ (k : V → ℕ),
+        0 < FourRanks.volume k →
+          ∃ p, FourRanks.lottery p ∧ FourRanks.Core.Insert.Bounds rank (FourRanks.shares k) p b exactSum
+def FourRanks.Core.Insert.Electorates : (m : ℕ) → ((Fin m → ℕ) → Prop) → Bool → ℝ → Prop :=
+fun m kind exactSum b =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (rank : Fin n → Fin m → ℕ),
+        (∀ (i : Fin n), kind (rank i)) →
+          ∃ p, FourRanks.lottery p ∧ FourRanks.Core.Insert.Bounds rank (fun x => 1 / ↑n) p b exactSum
+def FourRanks.Core.Insert.Gap.ballot : Fin 3 → Fin 5 → ℕ :=
+fun i x => if ↑x = ↑i then 1 else if ↑x = 3 then 2 else if ↑x = 4 then 3 else 4
+def FourRanks.Core.Insert.Gap.count : Fin 3 → ℕ :=
+fun x => 1
+def FourRanks.Core.Insert.Gap.play : Fin 5 → ℝ :=
+fun x => if ↑x < 3 then 2 / 7 else if ↑x = 3 then 1 / 7 else 0
+structure FourRanks.Core.Insert.Program.Listed {A : Type} [Fintype A] (r : A → ℕ) (D : Finset A) : Prop
+number of parameters: 4
+fields:
+  FourRanks.Core.Insert.Program.Listed.size : D.card = min 4 (Fintype.card A)
+  FourRanks.Core.Insert.Program.Listed.unique : Set.InjOn r ↑D
+  FourRanks.Core.Insert.Program.Listed.first : ∀ i ∈ D, ∀ j ∉ D, r i < r j
+  FourRanks.Core.Insert.Program.Listed.tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j
+constructor:
+  FourRanks.Core.Insert.Program.Listed.mk {A : Type} [Fintype A] {r : A → ℕ} {D : Finset A}
+    (size : D.card = min 4 (Fintype.card A)) (unique : Set.InjOn r ↑D) (first : ∀ i ∈ D, ∀ j ∉ D, r i < r j)
+    (tied : ∀ i ∉ D, ∀ j ∉ D, r i = r j) : FourRanks.Core.Insert.Program.Listed r D
+def FourRanks.Core.Insert.Program.score : {A : Type} →
+  [Fintype A] → [DecidableEq A] → (A → ℕ) → Finset A → (A → ℝ) → A → ℝ :=
+fun {A} [Fintype A] [DecidableEq A] r D p a =>
+  if a ∈ D then (1 - ∑ x ∈ D with r x ≤ r a, p x) / ↑(FourRanks.Core.Insert.pos r a) else (1 - ∑ x ∈ D, p x - p a) / 5
+def FourRanks.Core.Insert.Program.base : {A : Type} → Finset A → (A → ℝ) → ℝ :=
+fun {A} D p => (1 - ∑ x ∈ D, p x) / 5
+def FourRanks.Core.Insert.Program.constraint : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → Finset A) → (V → ℝ) → (A → ℝ) → A → ℝ :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank display v p a =>
+  -p a / 5 +
+    ∑ i with a ∈ display i,
+      v i *
+        (FourRanks.Core.Insert.Program.score (rank i) (display i) p a -
+            FourRanks.Core.Insert.Program.base (display i) p +
+          p a / 5)
+def FourRanks.Core.Insert.Program.objective : {A V : Type} → [Fintype V] → (V → Finset A) → (V → ℝ) → (A → ℝ) → ℝ → ℝ :=
+fun {A V} [Fintype V] display v p z => z + ∑ i, v i * FourRanks.Core.Insert.Program.base (display i) p
+def FourRanks.Core.Insert.Program.Feasible : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → Finset A) → (V → ℝ) → (A → ℝ) → ℝ → Prop :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank display v p z =>
+  FourRanks.lottery p ∧ ∀ (a : A), FourRanks.Core.Insert.Program.constraint rank display v p a ≤ z
+def FourRanks.Core.Insert.Program.Optimal : {A V : Type} →
+  [Fintype A] → [DecidableEq A] → [Fintype V] → (V → A → ℕ) → (V → Finset A) → (V → ℝ) → (A → ℝ) → ℝ → Prop :=
+fun {A V} [Fintype A] [DecidableEq A] [Fintype V] rank display v p z =>
+  FourRanks.Core.Insert.Program.Feasible rank display v p z ∧
+    ∀ (p' : A → ℝ) (z' : ℝ),
+      FourRanks.Core.Insert.Program.Feasible rank display v p' z' →
+        FourRanks.Core.Insert.Program.objective display v p z ≤ FourRanks.Core.Insert.Program.objective display v p' z'
+def FourRanks.Cells.verify : {a m n : ℕ} →
+  FourRanks.Cells (Fin a) (Fin m) (Fin n) → (Fin a → ℕ) → (Fin m → ℕ) → (Fin n → Fin m) → Bool :=
+fun {a m n} E r rank jmap =>
+  FourRanks.validTest rank && decide (∀ (i : Fin m) (j : Fin n), E.price i j = FourRanks.twelfths rank i (jmap j)) &&
+    E.check r
+Matched the 18 dependency roots, types and displayed definitions.
+Lean passed 53 modules, 127 reports. Standard axioms only.
+replaying Hull
+replaying Sorted
+replaying Cells
+replaying Execute
+replaying Mixture
+replaying Ballots
+replaying Game
+replaying Profile
+replaying Prices
+replaying Payoff
+replaying Replay
+replaying Single
+replaying Root
+replaying Triangle
+replaying Value
+replaying Strategies
+replaying Orders
+replaying Saddle
+replaying Whole
+replaying OffTriangle
+replaying ThreeNames
+replaying FirstResponse
+replaying ActiveMass
+replaying FullTail
+replaying FullThree
+replaying KeptRanks
+replaying KeepPayoff
+replaying FullBallot
+replaying PrefixBound
+replaying OmittedCases
+replaying TailMass
+replaying ReportedRows
+replaying FourBallot
+replaying InsertSigns
+replaying InsertPrices
+replaying InsertTriple
+replaying InsertRanks
+replaying InsertOut
+replaying InsertInside
+replaying Insertion
+replaying FourGuarantee
+replaying FrontThree
+replaying LongBallots
+replaying ExtendedOrders
+replaying SharpFormats
+replaying ThreeGap
+replaying Voters
+replaying SparseRows
+replaying ProgramRule
+replaying EarlyGaps
+replaying Thresholds
+replaying CheckProofs
+replaying PaperTypes
+Kernel replayed 53 modules.
+Expanded vertex file SHA256 4ed31634115a560ca10995488e57086d47ce812cac0f130d8cf759169710943f
+Rejected wrong shape: uncaught exception: wrong shape
+Rejected lost mass: uncaught exception: wrong vertex length or mass
+Rejected negative: uncaught exception: invalid natural number
+Rejected empty diagonal: uncaught exception: rejected hull 1, prefix []
+Rejected broken symmetry: uncaught exception: rejected hull 1, prefix []
+Rejected bad payoff: uncaught exception: rejected hull 1, prefix [0]
+hull 1: 174 prefixes, 20880 triple tests
+hull 2: 174 prefixes, 20880 triple tests
+hull 3: 174 prefixes, 20880 triple tests
+hull 4: 174 prefixes, 20880 triple tests
+hull 5: 280 prefixes, 61600 triple tests
+hull 6: 280 prefixes, 61600 triple tests
+hull 7: 280 prefixes, 15680 triple tests
+hull 8: 424 prefixes, 35616 triple tests
+hull 9: 612 prefixes, 73440 triple tests
+Cells.verify passed for 331456 tests.

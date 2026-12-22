@@ -1,0 +1,50 @@
+Hull 1, prefix [0,3,4], vertex triple (Q,Q,Q)
+Rival counts [544, 544, 544, 272, 0], winner counts [316, 316, 316, 78, 0], ranks [1, 4, 4, 2, 3]
+Prices in twelfths [[0, 12, 12, 12, 12], [0, 0, 3, 0, 0], [0, 3, 0, 0, 0], [0, 6, 6, 0, 6], [0, 4, 4, 0, 0]]
+M = 1953504, L = 6697728, 7·3L = 140652288, 24·3M = 140652288
+Payoff = L/(12M) = 2/7. Bonus is zero.
+Running additive.py
+Sparse four-rank program agrees with direct completions for 2 through 8 names
+Three-rival game, discriminant in v and critical point verified
+Four ranks, separation and finite lower bounds from 35 voters verified
+Sharp constant between 27830159364469009/100000000000000000 and 2783015936446901/10000000000000000
+Full ballots [Fraction(0, 1), Fraction(196, 775), Fraction(1661, 5950), Fraction(17267, 62900), Fraction(55073, 209000)]
+Top four, g = 0 0 1/10 2/15 3/20 4/25
+Top four, g = 1 196/775 20449/76500 15987/60125 22201/85000 5776/22575
+Top four, g = 2 1661/5950 34741/124875 99767/365000 33149/123625 101761/386400
+Top four, g = 3 17267/62900 145381/535000 105887/392375 6137/23000 2209/8400
+Top four, g = 4 55073/209000 152929/580500 1263603/4784000 436921/1666000 452929/1747200
+Three ranks, row maxima [Fraction(7, 32), Fraction(147, 520), Fraction(15, 52), Fraction(19321, 67392)]
+Two ranks, threshold and residual identities verified
+Cubic certificate first 324 forms, max coefficient -43731/3400000
+Cubic certificate second 108 forms, max coefficient -15569/22950000
+Cubic certificate omitted 288 forms, max coefficient -2427/6800000
+Voters 3 worst 5/18 counts (1, 0, 0, 1, 1, 0)
+Voters 4 worst 3/11 counts (1, 1, 0, 1, 0, 1)
+Voters 5 worst 18/65 counts (2, 0, 1, 0, 0, 2)
+Voters 6 worst 5/18 counts (2, 0, 0, 2, 2, 0)
+Voters 7 worst 33/119 counts (2, 1, 0, 2, 0, 2)
+Voters 8 worst 595/2144 counts (3, 0, 1, 1, 1, 2)
+Voters 9 worst 5/18 counts (3, 1, 0, 2, 0, 3)
+Voters 10 worst 32/115 counts (4, 0, 1, 1, 0, 4)
+Four-voter cases 2600 lotteries 117 max denominator 24
+Top three, examples and 98 certificate profiles verified
+Running three.py
+Exceptional (displayed, omitted, inactive positions) [(2, 2, ()), (2, 3, (2,)), (2, 3, ()), (2, 4, (2,)), (2, 4, ()), (3, 4, (2, 3)), (3, 4, (3,)), (3, 4, (2,)), (3, 4, ()), (2, 5, (2,)), (2, 5, ()), (3, 5, (2, 3)), (3, 5, (3,)), (3, 5, (2,)), (3, 5, ()), (2, 6, (2,)), (2, 6, ())]
+k = 4 pairs 36 triples times prefixes 20880 equalities 9
+k = 4 pairs 36 triples times prefixes 20880 equalities 72
+k = 4 pairs 36 triples times prefixes 20880 equalities 72
+k = 4 pairs 36 triples times prefixes 20880 equalities 72
+k = 5 pairs 55 triples times prefixes 61600 equalities 0
+k = 5 pairs 55 triples times prefixes 61600 equalities 0
+k = 6 pairs 21 triples times prefixes 15680 equalities 0
+k = 7 pairs 28 triples times prefixes 35616 equalities 0
+k = 8 pairs 36 triples times prefixes 73440 equalities 0
+Total tested 331456
+Running three_finite.py
+All 210 prefix tests for both responses, inverse and 78 quadratic coefficients verified
+Residue 1 minimum 108/245 minimizers 3
+Cleared polynomial identity checked at 12 points (degree at most 8)
+Residue 2 minimum 723/1960 minimizers 6
+Cleared polynomial identity checked at 12 points (degree at most 8)
+98 integer profiles reproduced byte for byte.
